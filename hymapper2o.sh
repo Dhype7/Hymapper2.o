@@ -318,8 +318,9 @@ post_scan_exploitfinder_menu() {
         echo -e "${GREEN}[2]${NC} Auto-Search + CVE Data Enhancement"
         echo -e "${GREEN}[3]${NC} Metasploit Modules Only"
         echo -e "${GREEN}[4]${NC} Generate PDF Vulnerability Report"
-        echo -e "${GREEN}[5]${NC} Full Analysis (Exploits + CVE + Metasploit)"
-        echo -e "${YELLOW}[6]${NC} Keep XML file (save to $OUTPUT_DIR)"
+        echo -e "${GREEN}[5]${NC} Generate HTML Report"
+        echo -e "${GREEN}[6]${NC} Full Analysis (Exploits + CVE + Metasploit)"
+        echo -e "${YELLOW}[7]${NC} Keep XML file (save to $OUTPUT_DIR)"
         echo -e "${RED}[0]${NC} Done (delete temporary XML)"
         echo ""
         read -p "Select: " ef_choice
@@ -339,13 +340,24 @@ post_scan_exploitfinder_menu() {
                 ;;
             4)
                 echo -e "\n${YELLOW}Generating PDF Report...${NC}\n"
-                run_exploitfinder_cmd "nmap-xml" "$xml_file" "--auto-search" "--show-msf-commands" "--format" "pdf" "--no-banner" "--target-ip" "$scan_target"
+                mkdir -p "$OUTPUT_DIR"
+                local _pdf_out="$OUTPUT_DIR/nmap_exploits_${scan_target//[.\/]/_}_$(date +%Y%m%d_%H%M%S).pdf"
+                run_exploitfinder_cmd "nmap-xml" "$xml_file" "--auto-search" "--show-msf-commands" "--format" "pdf" "--output" "$_pdf_out" "--no-banner" "--target-ip" "$scan_target"
+                echo -e "\n${GREEN}✓ PDF saved to: $_pdf_out${NC}"
                 ;;
             5)
+                echo -e "\n${YELLOW}Generating HTML Report...${NC}\n"
+                mkdir -p "$OUTPUT_DIR"
+                local _html_out="$OUTPUT_DIR/nmap_exploits_${scan_target//[.\/]/_}_$(date +%Y%m%d_%H%M%S).html"
+                run_exploitfinder_cmd "nmap-xml" "$xml_file" "--auto-search" "--format" "html" "--output" "$_html_out" "--no-banner" "--target-ip" "$scan_target"
+                echo -e "\n${GREEN}✓ HTML saved to: $_html_out${NC}"
+                echo -e "${CYAN}Open with: xdg-open $_html_out${NC}"
+                ;;
+            6)
                 echo -e "\n${YELLOW}Running Full Analysis...${NC}\n"
                 run_exploitfinder_cmd "nmap-xml" "$xml_file" "--auto-search" "--with-cve" "--show-msf-commands" "--verbose" "--no-banner" "--target-ip" "$scan_target"
                 ;;
-            6)
+            7)
                 mkdir -p "$OUTPUT_DIR"
                 if [[ "$xml_file" != "$OUTPUT_DIR"/* ]]; then
                     cp "$xml_file" "$OUTPUT_DIR/"
