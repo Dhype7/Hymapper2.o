@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hymapper 2.0 — Complete Technical Documentation</title>
+<style>
+  /* ── Page & Print ─────────────────────────────────────────── */
+  @page {
+    size: A4;
+    margin: 22mm 18mm 22mm 18mm;
+    @bottom-center {
+      content: "Hymapper 2.0 — Technical Documentation  ·  Page " counter(page) " of " counter(pages);
+      font-size: 8pt;
+      color: #666;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.65;
+    color: #1a1a2e;
+    background: #fff;
+  }
+
+  /* ── Cover Page ───────────────────────────────────────────── */
+  .cover {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    text-align: center;
+    background: linear-gradient(145deg, #0f0c29 0%, #1a1a2e 40%, #16213e 100%);
+    color: #fff;
+    padding: 60px 40px;
+    margin: -22mm -18mm 0 -18mm;
+    width: calc(100% + 36mm);
+  }
+  .cover-logo {
+    font-size: 72pt;
+    font-weight: 900;
+    letter-spacing: -3px;
+    background: linear-gradient(135deg, #00d2ff, #3a7bd5, #6366f1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 8px;
+  }
+  .cover-version {
+    font-size: 16pt;
+    color: #e94560;
+    font-weight: 700;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    margin-bottom: 30px;
+  }
+  .cover-subtitle {
+    font-size: 14pt;
+    color: #a8b2d1;
+    max-width: 600px;
+    line-height: 1.6;
+    margin-bottom: 60px;
+  }
+  .cover-meta {
+    font-size: 10pt;
+    color: #64748b;
+    line-height: 2;
+  }
+  .cover-meta strong { color: #a8b2d1; }
+  .cover-badge {
+    display: inline-block;
+    background: #e94560;
+    color: #fff;
+    padding: 6px 20px;
+    border-radius: 20px;
+    font-size: 9pt;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 40px;
+  }
+
+  /* ── Table of Contents ────────────────────────────────────── */
+  .toc {
+    page-break-after: always;
+    padding-top: 20px;
+  }
+  .toc h2 {
+    font-size: 22pt;
+    color: #1a1a2e;
+    border-bottom: 3px solid #e94560;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+  }
+  .toc-list { list-style: none; }
+  .toc-list li {
+    padding: 8px 0;
+    border-bottom: 1px dotted #ddd;
+    display: flex;
+    justify-content: space-between;
+  }
+  .toc-list li a {
+    text-decoration: none;
+    color: #1a1a2e;
+    font-weight: 600;
+  }
+  .toc-list li .toc-page { color: #e94560; font-weight: 700; }
+  .toc-section {
+    font-size: 12pt;
+    font-weight: 800;
+    color: #16213e;
+    margin-top: 15px;
+    padding-top: 10px;
+    border-bottom: none !important;
+  }
+  .toc-sub { padding-left: 25px; font-weight: 400; font-size: 9.5pt; }
+
+  /* ── Headings ─────────────────────────────────────────────── */
+  h1 {
+    font-size: 24pt;
+    color: #16213e;
+    border-bottom: 3px solid #e94560;
+    padding-bottom: 8px;
+    margin: 35px 0 20px;
+    page-break-after: avoid;
+  }
+  h2 {
+    font-size: 16pt;
+    color: #1a1a2e;
+    border-left: 4px solid #3a7bd5;
+    padding-left: 12px;
+    margin: 28px 0 14px;
+    page-break-after: avoid;
+  }
+  h3 {
+    font-size: 12pt;
+    color: #333;
+    margin: 18px 0 10px;
+    page-break-after: avoid;
+  }
+
+  /* ── Paragraphs & Text ────────────────────────────────────── */
+  p { margin-bottom: 10px; text-align: justify; }
+  strong { color: #16213e; }
+  em { color: #555; }
+
+  /* ── Tables ───────────────────────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 14px 0 20px;
+    font-size: 9.5pt;
+    page-break-inside: auto;
+  }
+  thead { background: #16213e; color: #fff; }
+  th {
+    padding: 10px 12px;
+    text-align: left;
+    font-weight: 700;
+    font-size: 9pt;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #e8e8e8;
+    vertical-align: top;
+  }
+  tbody tr:nth-child(even) { background: #f8f9fc; }
+  tbody tr:hover { background: #eef1f8; }
+
+  /* ── Code Blocks ──────────────────────────────────────────── */
+  code {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace;
+    background: #f0f2f5;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 9pt;
+    color: #e94560;
+  }
+  pre {
+    background: #1a1a2e;
+    color: #e8e8e8;
+    padding: 16px 20px;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 8.5pt;
+    line-height: 1.6;
+    margin: 12px 0 18px;
+    page-break-inside: avoid;
+  }
+  pre code {
+    background: none;
+    color: inherit;
+    padding: 0;
+  }
+  .cmd { color: #00d2ff; }
+  .comment { color: #6272a4; }
+  .string { color: #50fa7b; }
+
+  /* ── Info Boxes ───────────────────────────────────────────── */
+  .box {
+    border-radius: 8px;
+    padding: 14px 18px;
+    margin: 14px 0 18px;
+    page-break-inside: avoid;
+  }
+  .box-blue    { background: #eef4ff; border-left: 4px solid #3a7bd5; }
+  .box-red     { background: #fff1f2; border-left: 4px solid #e94560; }
+  .box-green   { background: #ecfdf5; border-left: 4px solid #10b981; }
+  .box-yellow  { background: #fffbeb; border-left: 4px solid #f59e0b; }
+  .box-title   { font-weight: 800; margin-bottom: 6px; display: block; }
+
+  /* ── Diagrams (text-based) ────────────────────────────────── */
+  .diagram {
+    background: #f8f9fc;
+    border: 2px solid #e2e5ed;
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 16px 0 22px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 8.5pt;
+    line-height: 1.55;
+    page-break-inside: avoid;
+    white-space: pre;
+    overflow-x: auto;
+  }
+
+  /* ── Lists ────────────────────────────────────────────────── */
+  ul, ol { margin: 8px 0 14px 22px; }
+  li { margin-bottom: 4px; }
+
+  /* ── Utility ──────────────────────────────────────────────── */
+  .page-break { page-break-before: always; }
+  .no-break { page-break-inside: avoid; }
+  .center { text-align: center; }
+  .small { font-size: 8.5pt; color: #777; }
+  .tag {
+    display: inline-block;
+    background: #e94560;
+    color: #fff;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 8pt;
+    font-weight: 700;
+    margin-right: 4px;
+  }
+  .tag-blue { background: #3a7bd5; }
+  .tag-green { background: #10b981; }
+  .tag-yellow { background: #f59e0b; color: #1a1a2e; }
+
+  /* ── Section Divider ──────────────────────────────────────── */
+  .divider {
+    border: none;
+    height: 2px;
+    background: linear-gradient(90deg, #e94560, #3a7bd5, #10b981);
+    margin: 30px 0;
+  }
+
+  /* ── Flowchart Boxes ──────────────────────────────────────── */
+  .flow-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 16px 0;
+  }
+  .flow-box {
+    background: #16213e;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 9pt;
+    font-weight: 600;
+    text-align: center;
+    min-width: 100px;
+  }
+  .flow-box.red { background: #e94560; }
+  .flow-box.blue { background: #3a7bd5; }
+  .flow-box.green { background: #10b981; }
+  .flow-arrow { font-size: 16pt; color: #999; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- COVER PAGE                                                              -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="cover">
+  <div class="cover-logo">HYMAPPER</div>
+  <div class="cover-version">Version 2.0</div>
+  <div class="cover-subtitle">
+    The Ultimate Network Security Toolkit<br>
+    Nmap Scanning · Exploit Discovery · CVE Lookup · Metasploit Integration · Vulnerability Reporting
+  </div>
+  <div class="cover-meta">
+    <strong>Author:</strong> Dhype7 (Abdullah Ibrahem)<br>
+    <strong>License:</strong> GNU Affero General Public License v3.0 (AGPL-3.0)<br>
+    <strong>Platform:</strong> Kali Linux / Debian-based · Python 3.8+<br>
+    <strong>Codebase:</strong> 8,394 lines (3,265 Bash + 5,129 Python)<br>
+    <strong>Document Date:</strong> March 2026
+  </div>
+  <div class="cover-badge">Complete Technical Documentation</div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- TABLE OF CONTENTS                                                       -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<div class="toc">
+  <h2>Table of Contents</h2>
+  <ol class="toc-list">
+    <li class="toc-section">Part I — Overview</li>
+    <li><a href="#what-is">1. What Is Hymapper 2.0?</a></li>
+    <li><a href="#why">2. Why Does It Exist?</a></li>
+    <li><a href="#who">3. Who Is It For?</a></li>
+
+    <li class="toc-section">Part II — Architecture</li>
+    <li><a href="#high-level">4. High-Level Architecture</a></li>
+    <li><a href="#project-structure">5. Project Structure (File Tree)</a></li>
+    <li><a href="#how-connected">6. How Bash & Python Are Connected</a></li>
+    <li><a href="#data-flow">7. Data Flow: From Scan to Report</a></li>
+
+    <li class="toc-section">Part III — Hymapper (Bash Layer)</li>
+    <li><a href="#main-menu">8. Main Menu System</a></li>
+    <li><a href="#nmap-scanning">9. Nmap Scanning Engine</a></li>
+    <li><a href="#scan-builder">10. Custom Scan Builder</a></li>
+    <li><a href="#host-discovery">11. Host Discovery Methods</a></li>
+    <li><a href="#csv-export">12. CSV Export System</a></li>
+    <li><a href="#output-dir">13. Output Directory Management</a></li>
+    <li><a href="#installer">14. The Installer (install.sh)</a></li>
+
+    <li class="toc-section">Part IV — ExploitFinder (Python Layer)</li>
+    <li><a href="#ef-overview">15. ExploitFinder Overview</a></li>
+    <li><a href="#exploitdb">16. ExploitDB Integration</a></li>
+    <li><a href="#cve-module">17. CVE / NIST NVD Module</a></li>
+    <li><a href="#nmap-xml">18. Nmap XML Parser</a></li>
+    <li><a href="#msf-integration">19. Metasploit Integration</a></li>
+    <li><a href="#vulners">20. Vulners API Module</a></li>
+    <li><a href="#advanced-filter">21. Advanced Filtering Engine</a></li>
+    <li><a href="#api-keys">22. Encrypted API Key Management</a></li>
+    <li><a href="#exporters">23. Export Engines (PDF, HTML, JSON)</a></li>
+
+    <li class="toc-section">Part V — Operations</li>
+    <li><a href="#install-guide">24. Installation Guide</a></li>
+    <li><a href="#usage-examples">25. Usage Examples</a></li>
+    <li><a href="#workflow">26. Full Workflow: Scan → Exploit → Report</a></li>
+    <li><a href="#dependencies">27. Dependencies & Requirements</a></li>
+    <li><a href="#security">28. Security Considerations</a></li>
+    <li><a href="#license-legal">29. License & Legal Notice</a></li>
+  </ol>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- PART I — OVERVIEW                                                       -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<h1 id="what-is">1. What Is Hymapper 2.0?</h1>
+
+<p>
+  <strong>Hymapper 2.0</strong> is a unified, terminal-based network security toolkit that merges two powerful capabilities into a single interactive menu:
+</p>
+
+<ul>
+  <li><strong>Hymapper</strong> — a feature-rich Nmap front-end written entirely in Bash. It provides 40 pre-configured scan profiles, 12+ host discovery methods, an interactive custom scan builder with 80+ categorized Nmap flags, an NSE scripts guide, and automatic CSV export of all results.</li>
+  <li><strong>ExploitFinder</strong> — a Python-based exploit intelligence engine that searches ExploitDB via <code>searchsploit</code>, queries the NIST National Vulnerability Database (NVD) for CVE data, connects to a live Metasploit Framework installation for real-time module lookups, queries the Vulners vulnerability database, and produces professional PDF/HTML/JSON vulnerability reports.</li>
+</ul>
+
+<p>
+  The user never needs to leave the terminal or memorize command-line flags. Every feature is accessible through numbered menu options. A single scan can flow seamlessly into an exploit search, CVE enrichment, Metasploit mapping, and a downloadable report — all from one session.
+</p>
+
+<div class="box box-blue">
+  <span class="box-title">Key Metrics</span>
+  <strong>Total Lines of Code:</strong> 8,394<br>
+  <strong>Bash:</strong> 3,265 lines across 5 shell scripts<br>
+  <strong>Python:</strong> 5,129 lines across 19 source files<br>
+  <strong>Menu Options:</strong> 19 main + 40 standard scans + 12 discovery methods + 80+ custom flags
+</div>
+
+<h1 id="why">2. Why Does It Exist?</h1>
+
+<p>
+  Traditional penetration testing workflows require switching between multiple disconnected tools:
+</p>
+
+<ol>
+  <li>Run <code>nmap</code> in one terminal to discover services.</li>
+  <li>Open another window, copy service versions, and search <code>searchsploit</code>.</li>
+  <li>Manually look up CVE IDs on the NIST NVD website.</li>
+  <li>Open <code>msfconsole</code> and search for matching modules.</li>
+  <li>Compile everything into a report manually.</li>
+</ol>
+
+<p>
+  Hymapper 2.0 eliminates all of that friction. After a scan completes, one menu selection triggers the entire chain: exploit lookup → CVE enrichment → Metasploit mapping → severity filtering → PDF report. No copy-pasting, no tab switching, no manual correlation.
+</p>
+
+<div class="box box-green">
+  <span class="box-title">Design Philosophy</span>
+  <strong>One terminal. One menu. Complete workflow.</strong> — From network discovery to a professional vulnerability report without ever leaving the tool.
+</div>
+
+<h1 id="who">3. Who Is It For?</h1>
+
+<table>
+  <thead>
+    <tr><th>Audience</th><th>How They Use Hymapper 2.0</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Penetration Testers</td><td>Streamlined recon → exploit discovery → report generation pipeline</td></tr>
+    <tr><td>Security Students</td><td>Learn Nmap flags interactively; see real CVEs for each service</td></tr>
+    <tr><td>CTF Players</td><td>Rapid service enumeration and known-exploit lookup</td></tr>
+    <tr><td>Red Team Operators</td><td>Generate Metasploit commands with auto-populated targets</td></tr>
+    <tr><td>Security Auditors</td><td>Produce PDF reports with CVSS scores for compliance documentation</td></tr>
+    <tr><td>System Administrators</td><td>Scan internal networks and identify unpatched services</td></tr>
+  </tbody>
+</table>
+
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- PART II — ARCHITECTURE                                                  -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<h1 id="high-level" class="page-break">4. High-Level Architecture</h1>
+
+<p>
+  Hymapper 2.0 follows a <strong>two-layer architecture</strong>: a Bash orchestration layer that handles all user interaction and Nmap execution, and a Python engine that handles all data analysis, API integrations, and report generation.
+</p>
+
+<div class="diagram">┌──────────────────────────────────────────────────────────────────────┐
+│                         USER  (Terminal)                              │
+└──────────────────────────────┬───────────────────────────────────────┘
+                               │
+                               ▼
+┌──────────────────────────────────────────────────────────────────────┐
+│                    BASH LAYER  (hymapper2o.sh)                        │
+│                                                                       │
+│   ┌─────────────┐  ┌─────────────────┐  ┌───────────────────────┐   │
+│   │  Menu System │  │  Nmap Execution │  │  CSV / Output Manager │   │
+│   └─────────────┘  └─────────────────┘  └───────────────────────┘   │
+│                                                                       │
+│   Sources: descriptions.sh · flag_categories.sh · custom_scan_builder │
+│                                                                       │
+│          When user selects ExploitFinder features (7–15):             │
+│               ↓ spawns child process via subprocess                    │
+└──────────────────────────────┬───────────────────────────────────────┘
+                               │
+        exploitfinder/venv/bin/python exploitfinder/main.py &lt;cmd&gt; &lt;args&gt;
+                               │
+                               ▼
+┌──────────────────────────────────────────────────────────────────────┐
+│                   PYTHON LAYER  (ExploitFinder)                       │
+│                                                                       │
+│   ┌────────────┐ ┌────────┐ ┌─────────┐ ┌──────────┐ ┌──────────┐  │
+│   │ ExploitDB  │ │  CVE   │ │  Nmap   │ │Metasploit│ │ Vulners  │  │
+│   │ (search-   │ │ (NIST  │ │  XML    │ │(live MSF │ │  (API)   │  │
+│   │  sploit)   │ │  NVD)  │ │ Parser  │ │  search) │ │          │  │
+│   └────────────┘ └────────┘ └─────────┘ └──────────┘ └──────────┘  │
+│                                                                       │
+│   ┌──────────────────┐  ┌──────────────────────────────────────┐    │
+│   │ Advanced Filter   │  │  Exporters: PDF · HTML · JSON        │    │
+│   └──────────────────┘  └──────────────────────────────────────┘    │
+│                                                                       │
+│   ┌──────────────────┐  ┌──────────────────────────────────────┐    │
+│   │ API Key Manager   │  │  System Check / Privilege Manager    │    │
+│   │ (PBKDF2 + Fernet)│  └──────────────────────────────────────┘    │
+│   └──────────────────┘                                               │
+└──────────────────────────────────────────────────────────────────────┘</div>
+
+<h1 id="project-structure">5. Project Structure (File Tree)</h1>
+
+<p>Every file in the project serves a specific purpose. Here is the complete tree with explanations:</p>
+
+<table>
+  <thead>
+    <tr><th>Path</th><th>Language</th><th>Lines</th><th>Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>hymapper2o.sh</code></td><td>Bash</td><td>1,721</td><td>Main entry point — menu system, all 40 scans, host discovery, ExploitFinder integration, CSV export, output directory management</td></tr>
+    <tr><td><code>install.sh</code></td><td>Bash</td><td>472</td><td>Full installer — detects package manager, installs system deps, creates Python venv, installs pip packages with progress bars, creates global <code>hymapper</code> / <code>hymapper2o</code> symlinks</td></tr>
+    <tr><td><code>descriptions.sh</code></td><td>Bash</td><td>213</td><td>Comprehensive Nmap flag reference — every flag with detailed explanation</td></tr>
+    <tr><td><code>flag_categories.sh</code></td><td>Bash</td><td>751</td><td>Interactive categorized flag menus for the custom scan builder (15 scan techniques, port specs, NSE scripts, timing, evasion, etc.)</td></tr>
+    <tr><td><code>custom_scan_builder.sh</code></td><td>Bash</td><td>113</td><td>Custom scan builder logic — builds Nmap commands interactively by adding flags one at a time</td></tr>
+    <tr><td><code>exploitfinder/main.py</code></td><td>Python</td><td>~40</td><td>Launcher — activates venv, checks Python version, validates dependencies, then hands off to <code>src/main.py</code></td></tr>
+    <tr><td><code>exploitfinder/requirements.txt</code></td><td>—</td><td>21</td><td>Python dependencies: typer, rich, lxml, beautifulsoup4, requests, reportlab, cryptography</td></tr>
+    <tr><td><code>exploitfinder/src/main.py</code></td><td>Python</td><td>1,512</td><td>CLI command definitions (Typer) — <code>search</code>, <code>cve-search</code>, <code>nmap-xml</code>, <code>vulners-search</code>, <code>generate-pdf</code>, <code>api-setup</code>, <code>system-check</code>, plus all enhancement and display functions</td></tr>
+    <tr><td><code>exploitfinder/src/core/exploitdb.py</code></td><td>Python</td><td>114</td><td>Wraps <code>searchsploit --json</code> and parses results into structured dicts</td></tr>
+    <tr><td><code>exploitfinder/src/core/cve.py</code></td><td>Python</td><td>435</td><td>Queries NIST NVD API v2.0 — by CVE ID, keyword, product, or vendor; returns CVSS, severity, CWE, CPE data</td></tr>
+    <tr><td><code>exploitfinder/src/core/nmap.py</code></td><td>Python</td><td>148</td><td>Parses Nmap XML files — extracts hosts, ports, services, product versions; generates search queries per service</td></tr>
+    <tr><td><code>exploitfinder/src/core/vulners.py</code></td><td>Python</td><td>228</td><td>Vulners API client — search exploits, get CVE-specific exploits, severity coloring</td></tr>
+    <tr><td><code>exploitfinder/src/core/advanced_filter.py</code></td><td>Python</td><td>550</td><td>Filtering engine — CVSS ranges, severity levels, date filters, platform, exploit type, presets (Critical, RCE, Web, Metasploit, Recent, PrivEsc)</td></tr>
+    <tr><td><code>exploitfinder/src/core/metasploit_mapper.py</code></td><td>Python</td><td>341</td><td>Static mapping of known exploits to Metasploit module paths (vsftpd, Samba, UnrealIRCd, etc.)</td></tr>
+    <tr><td><code>exploitfinder/src/core/real_metasploit_db.py</code></td><td>Python</td><td>378</td><td>Live Metasploit integration — runs <code>msfconsole -q -x "search ..."</code>, parses output, generates exploitation commands</td></tr>
+    <tr><td><code>exploitfinder/src/exporters/pdf.py</code></td><td>Python</td><td>477</td><td>Professional PDF generator using ReportLab — cover page, charts, tables, severity breakdown</td></tr>
+    <tr><td><code>exploitfinder/src/exporters/html.py</code></td><td>Python</td><td>157</td><td>HTML report generator with styled tables and severity badges</td></tr>
+    <tr><td><code>exploitfinder/src/exporters/json.py</code></td><td>Python</td><td>~30</td><td>JSON export with pretty-printing</td></tr>
+    <tr><td><code>exploitfinder/src/utils/api_manager.py</code></td><td>Python</td><td>286</td><td>Encrypted API key storage using PBKDF2 + Fernet symmetric encryption</td></tr>
+    <tr><td><code>exploitfinder/src/utils/banner.py</code></td><td>Python</td><td>139</td><td>Rich-powered ASCII art banners for the ExploitFinder CLI</td></tr>
+    <tr><td><code>exploitfinder/src/utils/system_check.py</code></td><td>Python</td><td>151</td><td>Root privilege detection, dependency validation, system requirement checks</td></tr>
+  </tbody>
+</table>
+
+<h1 id="how-connected">6. How Bash & Python Are Connected</h1>
+
+<p>
+  The two layers communicate through a <strong>parent-child process relationship</strong>. There is no persistent IPC channel, no socket, and no shared memory. Instead:
+</p>
+
+<ol>
+  <li>The user selects an ExploitFinder option (menu items 7–15) in <code>hymapper2o.sh</code>.</li>
+  <li>Bash calls a wrapper function (e.g., <code>ef_search_exploits</code>) which constructs a command string.</li>
+  <li>That function executes: <code>exploitfinder/venv/bin/python exploitfinder/main.py &lt;subcommand&gt; &lt;args&gt;</code></li>
+  <li>Python runs as a <strong>child process</strong>, does all its work, prints output to the same terminal, and exits.</li>
+  <li>Bash regains control and returns to the menu.</li>
+</ol>
+
+<div class="box box-yellow">
+  <span class="box-title">Shared State</span>
+  The two layers share the <strong>filesystem</strong> — specifically the output directory (<code>~/hymapper2o_scans/</code>). Nmap saves XML files there; Python reads them. Python saves PDF/HTML/JSON reports there; the user accesses them. There is <strong>no in-memory shared state</strong>.
+</div>
+
+<p>
+  For the Nmap XML → ExploitFinder workflow, the Bash layer first runs Nmap with <code>-oX</code> to produce an XML file in the output directory, then passes that file path as an argument to the Python <code>nmap-xml</code> command.
+</p>
+
+<h1 id="data-flow">7. Data Flow: From Scan to Report</h1>
+
+<p>Here is the complete data flow when a user runs a scan and selects "Full Analysis":</p>
+
+<div class="diagram">USER selects scan type (e.g., "Aggressive Scan with OS Detection")
+     │
+     ▼
+BASH: nmap -A -T4 -oX /home/user/hymapper2o_scans/scan_20260307.xml TARGET
+     │
+     ▼
+BASH: "Scan complete. Analyze results?" → User selects [6] Full Analysis
+     │
+     ▼
+BASH: exploitfinder/venv/bin/python exploitfinder/main.py nmap-xml \
+        /home/user/hymapper2o_scans/scan_20260307.xml \
+        --auto-search --with-cve --metasploit --show-msf-commands \
+        --target-ip TARGET --verbose --no-banner
+     │
+     ▼
+PYTHON: NmapParser.parse(xml_file)
+     │  → Extracts: host IPs, ports, service names, product versions
+     │  → Generates search queries: ["ssh openssh 6.6.1p1", "http apache 2.4.7", ...]
+     │
+     ▼
+PYTHON: ExploitSearcher.search(query) — for each generated query
+     │  → Runs: searchsploit --json "ssh openssh 6.6.1p1"
+     │  → Collects: exploit ID, title, platform, type, date, path
+     │  → Deduplicates results by file path
+     │
+     ▼
+PYTHON: _enhance_with_cve_data(exploits)    [Progress bar: 33/187  18%]
+     │  → For EACH exploit:
+     │     1. Regex-extract CVE IDs from title/path
+     │     2. If found: query NIST NVD API for that CVE
+     │     3. If not found: extract product+version, keyword-search NVD
+     │     4. Attach: cvss_score, severity, cve_info
+     │
+     ▼
+PYTHON: _enhance_with_metasploit_minimal(exploits) [10s timeout]
+     │  → Match exploit titles against known MSF module mappings
+     │  → Or query live msfconsole for module searches
+     │  → Attach: has_metasploit, metasploit_module, module_obj
+     │
+     ▼
+PYTHON: advanced_filter.apply_filters(exploits, criteria) [if filters active]
+     │  → Filter by CVSS range, severity, date, platform, type, presets
+     │
+     ▼
+PYTHON: _display_table(exploits) → Rich formatted table to terminal
+        _display_metasploit_commands(exploits) → Ready-to-use MSF commands
+     │
+     ▼
+OUTPUT: Professional table with ID, Title, Platform, Type, Date, CVSS,
+        Severity, Metasploit module — plus copy-paste exploitation commands</div>
+
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- PART III — HYMAPPER (BASH LAYER)                                        -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<h1 id="main-menu" class="page-break">8. Main Menu System</h1>
+
+<p>
+  The main menu is rendered by <code>show_menu()</code> in <code>hymapper2o.sh</code>. It is divided into three sections with 19 options plus exit:
+</p>
+
+<table>
+  <thead>
+    <tr><th>#</th><th>Section</th><th>Option</th><th>What It Does</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td rowspan="6">NMAP SCANNING</td><td>Standard Scans</td><td>40 pre-configured scans in 5 tiers: Pro, Good, Mid, Fast, Basic</td></tr>
+    <tr><td>2</td><td>Host Discovery</td><td>12 methods: ICMP, ARP, TCP SYN/ACK, UDP, arp-scan, netdiscover, fping, masscan</td></tr>
+    <tr><td>3</td><td>Build Your Own Scan</td><td>Interactive builder — pick flags from 9 categories, preview command, execute</td></tr>
+    <tr><td>4</td><td>View Flag Descriptions</td><td>Complete reference for every Nmap flag with explanations</td></tr>
+    <tr><td>5</td><td>About Hymapper 2.0</td><td>Version info, credits, tool description</td></tr>
+    <tr><td>6</td><td>NSE Scripts Guide</td><td>Categorized NSE script examples and templates</td></tr>
+    <tr><td>7</td><td rowspan="9">EXPLOIT FINDER</td><td>Search Exploits</td><td>ExploitDB full-text search via searchsploit</td></tr>
+    <tr><td>8</td><td>CVE Database Lookup</td><td>Query NIST NVD by ID, keyword, product, or vendor</td></tr>
+    <tr><td>9</td><td>Parse Nmap XML</td><td>Feed scan XML → auto-search exploits for every detected service</td></tr>
+    <tr><td>10</td><td>Vulners Search</td><td>Query Vulners database with API key</td></tr>
+    <tr><td>11</td><td>Generate PDF Report</td><td>Professional PDF vulnerability report with charts and tables</td></tr>
+    <tr><td>12</td><td>Metasploit Finder</td><td>Map exploits to real Metasploit modules with ready-to-use commands</td></tr>
+    <tr><td>13</td><td>Advanced Filter</td><td>Apply presets: Critical, RCE, Web, Metasploit, Recent, PrivEsc</td></tr>
+    <tr><td>14</td><td>API Key Management</td><td>Store/list/delete encrypted API keys (Vulners, etc.)</td></tr>
+    <tr><td>15</td><td>System Check</td><td>Verify all dependencies, privileges, and Python environment</td></tr>
+    <tr><td>16</td><td rowspan="4">SETTINGS</td><td>Change Target</td><td>Set IP, hostname, subnet, or range</td></tr>
+    <tr><td>17</td><td>Toggle CSV Export</td><td>Enable/disable auto-saving scan results as CSV</td></tr>
+    <tr><td>18</td><td>View CSV Files</td><td>Browse and manage saved scan CSV files</td></tr>
+    <tr><td>19</td><td>Change Output Dir</td><td>Set custom save path for all outputs (scans, reports, exports)</td></tr>
+    <tr><td>0</td><td>—</td><td>Exit</td><td>Clean up and exit</td></tr>
+  </tbody>
+</table>
+
+<h1 id="nmap-scanning">9. Nmap Scanning Engine</h1>
+
+<p>
+  The scanning engine in <code>hymapper2o.sh</code> provides <strong>40 pre-configured Nmap scans</strong> organized into five tiers by intensity:
+</p>
+
+<table>
+  <thead>
+    <tr><th>Tier</th><th>Scans</th><th>Characteristics</th><th>Example Command</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><span class="tag">PRO</span></td><td>1–8</td><td>Full port range, all scripts, OS detection, aggressive timing</td><td><code>nmap -A -T4 -p- -sV -sC --version-all</code></td></tr>
+    <tr><td><span class="tag tag-yellow">GOOD</span></td><td>9–16</td><td>Service detection, traceroute, top 1000 ports</td><td><code>nmap -sV -O --traceroute</code></td></tr>
+    <tr><td><span class="tag tag-blue">MID</span></td><td>17–24</td><td>Standard scanning, version detection</td><td><code>nmap -sT -sV</code></td></tr>
+    <tr><td><span class="tag tag-green">FAST</span></td><td>25–32</td><td>Rapid scans, top 100 ports, ping sweeps</td><td><code>nmap -T4 -F --top-ports 100</code></td></tr>
+    <tr><td><span class="tag" style="background:#777">BASIC</span></td><td>33–40</td><td>Minimal scanning, single protocol checks</td><td><code>nmap -sn</code></td></tr>
+  </tbody>
+</table>
+
+<p>
+  After every scan completes, the tool automatically offers to analyze the results with ExploitFinder. The scan output is saved as XML (using <code>-oX</code>) and then passed to the Python layer's <code>nmap-xml</code> command.
+</p>
+
+<h2>Scan → ExploitFinder Analysis Menu</h2>
+<p>When analysis is selected after a scan, the user sees:</p>
+
+<pre><code>── ExploitFinder Analysis Menu ──
+
+[1] Auto-Search Exploits (ExploitDB + Metasploit commands)
+[2] Auto-Search + CVE Data Enhancement
+[3] Metasploit Modules Only
+[4] Generate PDF Vulnerability Report
+[5] Generate HTML Report
+[6] Full Analysis (Exploits + CVE + Metasploit)
+[7] Keep XML file (save to output directory)
+[0] Done (delete temporary XML)</code></pre>
+
+<h1 id="scan-builder">10. Custom Scan Builder</h1>
+
+<p>
+  The custom scan builder (<code>custom_scan_builder.sh</code> + <code>flag_categories.sh</code>) lets users construct Nmap commands interactively:
+</p>
+
+<ol>
+  <li>The user enters the builder from menu option [3].</li>
+  <li>They see 9 flag categories: Scan Techniques, Port Specification, Service/Version Detection, Script Scanning (NSE), OS Detection, Timing and Performance, Firewall/IDS Evasion, Output Options, Misc Options.</li>
+  <li>Each category presents its flags with short descriptions (e.g., <code>-sS TCP SYN scan (stealth)</code>).</li>
+  <li>Selecting a flag appends it to the command being built.</li>
+  <li>The current command is always displayed: <code>Current Command: nmap -sS -sV -T4 192.168.1.1</code></li>
+  <li>When ready, the user selects <strong>[E] Execute</strong> to run the built command.</li>
+  <li><strong>[R] Reset</strong> clears back to plain <code>nmap</code>.</li>
+  <li><strong>[D]</strong> shows detailed multi-line descriptions for the current category's flags.</li>
+</ol>
+
+<p>
+  <code>flag_categories.sh</code> contains <strong>80+ categorized flags</strong> across all 9 categories, with 15 scan techniques alone (SYN, Connect, ACK, Window, Maimon, NULL, FIN, Xmas, UDP, SCTP INIT, SCTP COOKIE ECHO, IP Protocol, Ping only, Skip discovery, List only).
+</p>
+
+<h1 id="host-discovery">11. Host Discovery Methods</h1>
+
+<p>
+  Menu option [2] provides <strong>12 Nmap-based discovery methods</strong> plus alternative tools:
+</p>
+
+<table>
+  <thead>
+    <tr><th>#</th><th>Method</th><th>Command Basis</th><th>Use Case</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1</td><td>ICMP Echo Ping</td><td><code>nmap -sn -PE</code></td><td>Classic ping — blocked by most firewalls</td></tr>
+    <tr><td>2</td><td>ARP Ping (LAN only)</td><td><code>nmap -sn -PR</code></td><td>Most reliable on local network</td></tr>
+    <tr><td>3</td><td>TCP SYN Discovery</td><td><code>nmap -sn -PS</code></td><td>Works through firewalls that block ICMP</td></tr>
+    <tr><td>4</td><td>TCP ACK Discovery</td><td><code>nmap -sn -PA</code></td><td>May pass stateful firewalls</td></tr>
+    <tr><td>5</td><td>UDP Discovery</td><td><code>nmap -sn -PU</code></td><td>Finds hosts that block TCP-only probes</td></tr>
+    <tr><td>6</td><td>SCTP INIT</td><td><code>nmap -sn -PY</code></td><td>Telecom protocol hosts</td></tr>
+    <tr><td>7</td><td>Aggressive Nmap</td><td><code>nmap -sn -PE -PS -PA -PU</code></td><td>Combines all methods</td></tr>
+    <tr><td>8-12</td><td colspan="3">Alternative tools: arp-scan, netdiscover, fping, masscan</td></tr>
+  </tbody>
+</table>
+
+<h1 id="csv-export">12. CSV Export System</h1>
+
+<p>
+  When CSV mode is enabled (toggle via menu [17]), every Nmap scan's output is automatically captured and appended to a timestamped CSV file in the output directory. The CSV includes raw Nmap lines, timestamps, and the original command used. This provides a permanent record of all scanning activity.
+</p>
+
+<h1 id="output-dir">13. Output Directory Management</h1>
+
+<p>
+  Menu option [19] allows the user to change where all output is saved. It offers four choices:
+</p>
+
+<ol>
+  <li><strong>Enter a custom path</strong> — any absolute or relative path (tilde <code>~</code> is expanded)</li>
+  <li><strong>Reset to default</strong> — <code>~/hymapper2o_scans/</code></li>
+  <li><strong>Desktop</strong> — <code>~/Desktop/hymapper2o_scans/</code></li>
+  <li><strong>Current directory</strong> — <code>$PWD/hymapper2o_scans/</code></li>
+</ol>
+
+<p>
+  The directory is created automatically if it doesn't exist. If CSV mode is active, the current CSV file is moved to the new directory seamlessly.
+</p>
+
+<h1 id="installer">14. The Installer (install.sh)</h1>
+
+<p>
+  The installer is a 472-line Bash script that performs a complete system setup in <strong>7 tracked steps</strong>:
+</p>
+
+<table>
+  <thead>
+    <tr><th>Step</th><th>Action</th><th>Details</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>1/7</td><td>Detect Package Manager</td><td>Identifies apt, dnf, pacman, or brew</td></tr>
+    <tr><td>2/7</td><td>Update Package Database</td><td><code>apt-get update</code> or equivalent</td></tr>
+    <tr><td>3/7</td><td>Install System Deps</td><td>nmap, python3, python3-venv, searchsploit, and optional tools (arp-scan, netdiscover, fping, masscan)</td></tr>
+    <tr><td>4/7</td><td>Create Python Venv</td><td><code>python3 -m venv exploitfinder/venv</code></td></tr>
+    <tr><td>5/7</td><td>Install Python Packages</td><td>Per-package progress bar from <code>requirements.txt</code> (typer, rich, lxml, beautifulsoup4, requests, reportlab, cryptography)</td></tr>
+    <tr><td>6/7</td><td>Set File Permissions</td><td><code>chmod +x</code> on all <code>.sh</code> files</td></tr>
+    <tr><td>7/7</td><td>Create Global Shortcuts</td><td>Symlinks <code>/usr/local/bin/hymapper</code> and <code>/usr/local/bin/hymapper2o</code></td></tr>
+  </tbody>
+</table>
+
+<p>
+  Each step displays a progress bar: <code>[████████████░░░░░░░░]  57%</code>. Python package installation shows per-package progress: <code>[██████░░░░░░░░░░░░░░]  3/7  43%  reportlab</code>.
+</p>
+
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- PART IV — EXPLOITFINDER (PYTHON LAYER)                                  -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<h1 id="ef-overview" class="page-break">15. ExploitFinder Overview</h1>
+
+<p>
+  ExploitFinder is the Python-based intelligence engine inside Hymapper 2.0. It is a standalone CLI application built with <strong>Typer</strong> (for command-line parsing) and <strong>Rich</strong> (for terminal UI — tables, progress bars, panels, colors). It runs inside an isolated Python virtual environment at <code>exploitfinder/venv/</code>.
+</p>
+
+<div class="box box-blue">
+  <span class="box-title">CLI Framework</span>
+  ExploitFinder uses <strong>Typer</strong> for its commands. Each <code>@app.command()</code> decorator in <code>src/main.py</code> registers a subcommand:
+  <code>search</code>, <code>cve-search</code>, <code>nmap-xml</code>, <code>vulners-search</code>, <code>generate-pdf</code>, <code>api-setup</code>, <code>api-list</code>, <code>api-delete</code>, <code>api-guide</code>, <code>system-check</code>, <code>version</code>, <code>presets</code>, <code>advanced-filter</code>.
+</div>
+
+<h2>Subcommand Map</h2>
+
+<table>
+  <thead>
+    <tr><th>Command</th><th>Primary Module</th><th>External Dependency</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>search</code></td><td>core/exploitdb.py</td><td>searchsploit</td><td>Full-text exploit search with optional MSF enrichment, CVE enhancement, advanced filtering</td></tr>
+    <tr><td><code>cve-search</code></td><td>core/cve.py</td><td>NIST NVD API</td><td>CVE lookup by ID, keyword, product, or vendor; severity/CVSS filtering</td></tr>
+    <tr><td><code>nmap-xml</code></td><td>core/nmap.py</td><td>—</td><td>Parse Nmap XML, extract services, auto-search exploits, full enhancement pipeline</td></tr>
+    <tr><td><code>vulners-search</code></td><td>core/vulners.py</td><td>Vulners API</td><td>Enhanced exploit intelligence from Vulners database</td></tr>
+    <tr><td><code>generate-pdf</code></td><td>exporters/pdf.py</td><td>reportlab</td><td>Professional PDF report from collected exploit data</td></tr>
+    <tr><td><code>api-setup</code></td><td>utils/api_manager.py</td><td>cryptography</td><td>Interactive encrypted API key storage</td></tr>
+    <tr><td><code>system-check</code></td><td>utils/system_check.py</td><td>—</td><td>Verify system requirements, privileges, dependencies</td></tr>
+  </tbody>
+</table>
+
+<h1 id="exploitdb">16. ExploitDB Integration</h1>
+
+<p>
+  The <code>ExploitSearcher</code> class (<code>core/exploitdb.py</code>, 114 lines) wraps the <code>searchsploit</code> command-line tool that ships with Kali Linux (from the <code>exploitdb</code> package).
+</p>
+
+<h3>How It Works</h3>
+<ol>
+  <li>Constructs a command: <code>searchsploit --json "query here"</code></li>
+  <li>Runs it via <code>subprocess.run()</code> with JSON output capture.</li>
+  <li>Parses the JSON response, extracting from <code>RESULTS_EXPLOIT</code>: each exploit's ID, title, platform, type, date, and file path.</li>
+  <li>Applies optional filters: platform, type, Metasploit-only.</li>
+  <li>Returns a list of dictionaries, each representing one exploit.</li>
+</ol>
+
+<div class="box box-red">
+  <span class="box-title">Important</span>
+  <code>searchsploit</code> searches the <strong>local ExploitDB mirror</strong> (typically at <code>/usr/share/exploitdb/</code>). It does not make network calls. This means results depend on when the database was last updated via <code>searchsploit -u</code>.
+</div>
+
+<h1 id="cve-module">17. CVE / NIST NVD Module</h1>
+
+<p>
+  The <code>CVEDatabase</code> class (<code>core/cve.py</code>, 435 lines) provides comprehensive CVE intelligence:
+</p>
+
+<h3>Data Source</h3>
+<p>
+  Primary: <strong>NIST NVD API v2.0</strong> (<code>https://services.nvd.nist.gov/rest/json/cves/2.0</code>). This is the U.S. government's official vulnerability database, containing over 200,000 CVEs with CVSS scores, severity levels, CWE classifications, CPE product matches, and reference links.
+</p>
+
+<h3>Capabilities</h3>
+<table>
+  <thead>
+    <tr><th>Method</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>get_cve_by_id(cve_id)</code></td><td>Fetch a specific CVE (e.g., CVE-2023-1234) — returns CVSS, severity, description, references</td></tr>
+    <tr><td><code>search_by_keyword(keyword)</code></td><td>Full-text search across CVE descriptions</td></tr>
+    <tr><td><code>search_by_product(product, vendor)</code></td><td>Search by CPE product/vendor (e.g., "apache", "httpd")</td></tr>
+    <tr><td><code>find_related_exploits(cve_id)</code></td><td>Cross-reference CVE with ExploitDB entries</td></tr>
+    <tr><td><code>_extract_cve_ids(text)</code></td><td>Regex extraction of CVE IDs from any text string</td></tr>
+  </tbody>
+</table>
+
+<h3>The CVE Enhancement Process</h3>
+<p>
+  The <code>_enhance_with_cve_data()</code> function in <code>src/main.py</code> enriches every found exploit with CVE data. For each exploit:
+</p>
+<ol>
+  <li>Scans the exploit's title and file path with regex to find embedded CVE IDs (pattern: <code>CVE-\d{4}-\d{4,7}</code>).</li>
+  <li>If a CVE ID is found → queries NVD API for that specific CVE.</li>
+  <li>If no CVE ID is found → extracts product/version from the title (e.g., "OpenSSH 6.6.1p1") using version regex patterns, then does a keyword search against NVD.</li>
+  <li>Attaches <code>cvss_score</code>, <code>severity</code>, and <code>cve_info</code> to the exploit dictionary.</li>
+</ol>
+<p>
+  This is the step shown as "Enhancing results…" with a progress bar. It makes one API call per exploit, which is why it can take time on large result sets (e.g., 187 exploits × ~0.2s per call ≈ 37 seconds).
+</p>
+
+<h1 id="nmap-xml">18. Nmap XML Parser</h1>
+
+<p>
+  The <code>NmapParser</code> class (<code>core/nmap.py</code>, 148 lines) reads standard Nmap XML output and extracts structured data:
+</p>
+
+<h3>Extraction</h3>
+<ul>
+  <li><strong>Per host:</strong> IPv4/IPv6 address, hostname (PTR record)</li>
+  <li><strong>Per port:</strong> port number, protocol, state (open/closed/filtered)</li>
+  <li><strong>Per service:</strong> service name, product name, version, extra info, OS type</li>
+</ul>
+
+<h3>Query Generation</h3>
+<p>
+  The <code>get_queries()</code> method generates search strings designed for ExploitDB. For a host running "OpenSSH 6.6.1p1 Ubuntu 2ubuntu2.13", it generates:
+</p>
+<pre><code>"ssh"
+"ssh openssh"
+"ssh openssh 6.6.1p1 ubuntu 2ubuntu2.13"</code></pre>
+<p>
+  These progressive queries ensure both broad and specific results. The multiple queries per service trade completeness for speed.
+</p>
+
+<h1 id="msf-integration">19. Metasploit Integration</h1>
+
+<p>
+  Hymapper 2.0 has two levels of Metasploit integration:
+</p>
+
+<h3>Level 1: Static Mapping (<code>metasploit_mapper.py</code>)</h3>
+<p>
+  A hand-curated dictionary of ~30 well-known exploits mapped to their exact Metasploit module paths. This is instant (no subprocess calls) and covers critical targets like:
+</p>
+<ul>
+  <li><code>vsftpd 2.3.4</code> → <code>exploit/unix/ftp/vsftpd_234_backdoor</code></li>
+  <li><code>Samba 3.0.20</code> → <code>exploit/multi/samba/usermap_script</code></li>
+  <li><code>UnrealIRCd 3.2.8.1</code> → <code>exploit/unix/irc/unreal_ircd_3281_backdoor</code></li>
+  <li><code>PHP CGI</code> → <code>exploit/multi/http/php_cgi_arg_injection</code></li>
+  <li>...and many more common Metasploitable / CTF targets</li>
+</ul>
+
+<h3>Level 2: Live Database (<code>real_metasploit_db.py</code>)</h3>
+<p>
+  When triggered (via <code>--metasploit</code> or <code>--show-msf-commands</code> flags), ExploitFinder spawns <code>msfconsole</code> as a subprocess and runs <code>search &lt;query&gt;</code> commands against the live Metasploit database. This returns real, up-to-date module objects with:
+</p>
+<ul>
+  <li>Module path, name, and description</li>
+  <li>Platform(s), target(s), and rank (excellent/great/good/normal)</li>
+  <li>Disclosure date and references</li>
+</ul>
+<p>
+  The <code>generate_exploitation_commands()</code> method then produces copy-paste-ready Metasploit commands with populated options:
+</p>
+<pre><code><span class="comment"># Generated by Hymapper 2.0 ExploitFinder</span>
+msfconsole
+use exploit/unix/ftp/vsftpd_234_backdoor
+set RHOSTS 192.168.1.100
+show options
+run</code></pre>
+
+<div class="box box-yellow">
+  <span class="box-title">Performance Note</span>
+  Live MSF lookups are protected by a <strong>10-second timeout</strong> using <code>signal.SIGALRM</code>. If Metasploit takes too long, the enhancement is skipped and default values are set. This prevents the tool from hanging when msfconsole is slow to start.
+</div>
+
+<h1 id="vulners">20. Vulners API Module</h1>
+
+<p>
+  The <code>VulnersSearcher</code> class (<code>core/vulners.py</code>, 228 lines) integrates with the <strong>Vulners vulnerability database</strong> (vulners.com), which aggregates data from 180+ sources including NVD, ExploitDB, Packet Storm, and vendor advisories.
+</p>
+
+<h3>Features</h3>
+<ul>
+  <li><strong>Enhanced search:</strong> keyword search across exploits + CVE-specific entries</li>
+  <li><strong>CVSS scoring:</strong> both CVSSv2 and CVSSv3 scores</li>
+  <li><strong>Severity coloring:</strong> automatic color-coding based on score ranges</li>
+  <li><strong>API key management:</strong> stored encrypted via the API Key Manager</li>
+</ul>
+
+<h3>Data Structure</h3>
+<p>Each result is a <code>VulnersExploit</code> dataclass containing: id, title, description, type, published date, CVSS/CVSSv3 scores, href, source href, CVE list, and bulletin family.</p>
+
+<h1 id="advanced-filter">21. Advanced Filtering Engine</h1>
+
+<p>
+  The <code>AdvancedFilter</code> class (<code>core/advanced_filter.py</code>, 550 lines) is the most sophisticated module in the system. It provides multi-dimensional filtering through <code>FilterCriteria</code> dataclasses and 6 preset configurations.
+</p>
+
+<h3>Filter Dimensions</h3>
+<table>
+  <thead>
+    <tr><th>Dimension</th><th>Parameters</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>CVSS Score</td><td><code>cvss_min</code>, <code>cvss_max</code></td><td>Filter by severity score range (0.0–10.0)</td></tr>
+    <tr><td>Severity Level</td><td><code>severity_levels</code></td><td>NONE, LOW, MEDIUM, HIGH, CRITICAL</td></tr>
+    <tr><td>Date</td><td><code>published_after</code>, <code>prefer_recent</code></td><td>Only recent vulnerabilities (last N days)</td></tr>
+    <tr><td>Platform</td><td><code>platforms</code></td><td>Windows, Linux, macOS, Unix, Web, Mobile, Hardware</td></tr>
+    <tr><td>Exploit Type</td><td><code>exploit_types</code></td><td>Remote, Local, Web, DoS, RCE, Buffer Overflow, SQLi, XSS, CSRF, Auth Bypass, Info Disclosure</td></tr>
+    <tr><td>Metasploit</td><td><code>metasploit_only</code></td><td>Only exploits with known Metasploit modules</td></tr>
+    <tr><td>Verified</td><td><code>verified_only</code></td><td>Only verified/confirmed exploits</td></tr>
+    <tr><td>Title</td><td><code>title_contains</code>, <code>title_excludes</code></td><td>Keyword inclusion/exclusion filters</td></tr>
+  </tbody>
+</table>
+
+<h3>Presets</h3>
+<table>
+  <thead>
+    <tr><th>Preset</th><th>Configuration</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><span class="tag">Critical</span></td><td>CVSS ≥ 9.0, has known exploits</td></tr>
+    <tr><td><span class="tag tag-blue">RCE</span></td><td>Remote Code Execution type, CVSS ≥ 7.0</td></tr>
+    <tr><td><span class="tag tag-green">Web</span></td><td>Web platform, includes SQLi, XSS, CSRF types</td></tr>
+    <tr><td><span class="tag" style="background:#e94560">Metasploit</span></td><td>Only exploits with Metasploit modules</td></tr>
+    <tr><td><span class="tag tag-yellow">Recent</span></td><td>Published in last 30 days, prefer newest first</td></tr>
+    <tr><td><span class="tag" style="background:#8b5cf6">PrivEsc</span></td><td>Privilege escalation type, Local or Remote</td></tr>
+  </tbody>
+</table>
+
+<h1 id="api-keys">22. Encrypted API Key Management</h1>
+
+<p>
+  The <code>APIKeyManager</code> class (<code>utils/api_manager.py</code>, 286 lines) provides secure local storage for API keys:
+</p>
+
+<h3>Encryption Scheme</h3>
+<ol>
+  <li>A random 16-byte <strong>salt</strong> is generated and stored at <code>~/.exploit-finder/salt.key</code>.</li>
+  <li>The user's system hostname is used as the password for <strong>PBKDF2-HMAC-SHA256</strong> (100,000 iterations) to derive a 256-bit key.</li>
+  <li>The derived key is used with <strong>Fernet symmetric encryption</strong> (AES-128-CBC + HMAC-SHA256).</li>
+  <li>Encrypted keys are stored in <code>~/.exploit-finder/api_keys.enc</code>.</li>
+</ol>
+
+<p>
+  This means API keys are encrypted at rest and tied to the specific machine. Moving the config directory to another host will not decrypt the keys.
+</p>
+
+<h3>Operations</h3>
+<ul>
+  <li><code>api-setup</code> — Interactive wizard to store a new API key</li>
+  <li><code>api-list</code> — Show stored services with key previews (first/last 4 chars)</li>
+  <li><code>api-delete</code> — Remove a stored key with confirmation prompt</li>
+  <li><code>api-guide</code> — Step-by-step instructions for obtaining free Vulners API keys</li>
+</ul>
+
+<h1 id="exporters">23. Export Engines (PDF, HTML, JSON)</h1>
+
+<h3>PDF Reports (<code>exporters/pdf.py</code>, 477 lines)</h3>
+<p>
+  Uses the <strong>ReportLab</strong> library to generate professional multi-page vulnerability reports:
+</p>
+<ul>
+  <li>Custom cover page with report title, date, and search parameters</li>
+  <li>Executive summary with total exploit counts and severity breakdown</li>
+  <li>Bar charts and pie charts for visual severity distribution</li>
+  <li>Detailed exploit tables with all metadata (ID, title, platform, type, CVSS, severity)</li>
+  <li>CVE details section when CVE data is included</li>
+  <li>Vulners data integration when API data is present</li>
+</ul>
+
+<h3>HTML Reports (<code>exporters/html.py</code>, 157 lines)</h3>
+<p>
+  Generates self-contained HTML files with embedded CSS styling:
+</p>
+<ul>
+  <li>Responsive design with system fonts</li>
+  <li>Sortable exploit tables with alternating row colors</li>
+  <li>Severity badges (color-coded spans)</li>
+  <li>Metasploit module indicators</li>
+  <li>Report metadata header with timestamp and search parameters</li>
+</ul>
+
+<h3>JSON Export (<code>exporters/json.py</code>)</h3>
+<p>
+  Straightforward JSON dump with pretty-printing (<code>indent=2</code>). Preserves all exploit metadata including nested CVE info and Metasploit module objects. Useful for further programmatic processing or importing into other security tools.
+</p>
+
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<!-- PART V — OPERATIONS                                                     -->
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+<h1 id="install-guide" class="page-break">24. Installation Guide</h1>
+
+<pre><code><span class="comment"># Clone the repository</span>
+<span class="cmd">git clone</span> &lt;repo-url&gt;
+<span class="cmd">cd</span> Hymapper2.o
+
+<span class="comment"># Run the installer as root (required for system packages)</span>
+<span class="cmd">sudo bash</span> install.sh
+
+<span class="comment"># After installation, run from anywhere:</span>
+<span class="cmd">sudo hymapper</span>
+
+<span class="comment"># Or the alias:</span>
+<span class="cmd">sudo hymapper2o</span></code></pre>
+
+<div class="box box-green">
+  <span class="box-title">What the Installer Does</span>
+  1. Auto-detects your package manager (apt/dnf/pacman/brew)<br>
+  2. Installs Nmap, Python 3, searchsploit, and optional tools<br>
+  3. Creates an isolated Python venv with all dependencies<br>
+  4. Sets executable permissions on all scripts<br>
+  5. Creates global shortcuts: <code>hymapper</code> and <code>hymapper2o</code> in <code>/usr/local/bin/</code><br>
+  6. Shows per-step and per-package progress bars throughout
+</div>
+
+<h1 id="usage-examples">25. Usage Examples</h1>
+
+<h3>Example 1: Quick Network Scan</h3>
+<pre><code><span class="comment"># Launch Hymapper</span>
+<span class="cmd">sudo hymapper</span>
+
+<span class="comment"># Select [1] Standard Scans → [11] Top 1000 Ports Fast Scan</span>
+<span class="comment"># Enter target: 192.168.1.0/24</span>
+<span class="comment"># Results display in terminal + saved to ~/hymapper2o_scans/</span></code></pre>
+
+<h3>Example 2: Full Vulnerability Assessment</h3>
+<pre><code><span class="comment"># Select [1] Standard Scans → [1] Aggressive Scan with OS Detection</span>
+<span class="comment"># Target: 10.10.10.5</span>
+<span class="comment"># When scan completes → "Analyze results?" → Yes</span>
+<span class="comment"># Select [6] Full Analysis</span>
+<span class="comment">#</span>
+<span class="comment"># Output:</span>
+<span class="comment"># 📊 Found 5 service(s)</span>
+<span class="comment"># 🔍 Generated 10 search queries</span>
+<span class="comment"># ⏳ Enhancing results… ████████░░░░  67/187  36%  0:01:12</span>
+<span class="comment"># ✅ Found 142 unique exploit(s)</span>
+<span class="comment"># [Table with ID, Title, Platform, Type, Date, CVSS, Severity, Metasploit]</span></code></pre>
+
+<h3>Example 3: Direct ExploitFinder CLI</h3>
+<pre><code><span class="comment"># Search for Apache exploits with Metasploit commands</span>
+<span class="cmd">cd</span> /path/to/Hymapper2.o
+exploitfinder/venv/bin/python exploitfinder/main.py search <span class="string">"apache 2.4"</span> \
+    --show-msf-commands --target-ip 192.168.1.50
+
+<span class="comment"># Generate PDF from Nmap XML</span>
+exploitfinder/venv/bin/python exploitfinder/main.py nmap-xml scan.xml \
+    --auto-search --format pdf --output report.pdf</code></pre>
+
+<h1 id="workflow">26. Full Workflow: Scan → Exploit → Report</h1>
+
+<div class="flow-container">
+  <div class="flow-box blue">User Launches<br>Hymapper</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box">Set Target<br>IP / Subnet</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box blue">Select Scan<br>Type</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box green">Nmap Runs<br>XML Saved</div>
+</div>
+<div class="flow-container">
+  <div class="flow-box green">XML Parsed<br>Services Found</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box red">ExploitDB<br>Search</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box red">CVE Data<br>Enhancement</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box red">Metasploit<br>Mapping</div>
+</div>
+<div class="flow-container">
+  <div class="flow-box red">Advanced<br>Filtering</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box">Results Table<br>in Terminal</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box green">PDF / HTML<br>Report Saved</div>
+</div>
+
+<h1 id="dependencies">27. Dependencies & Requirements</h1>
+
+<h3>System Requirements</h3>
+<table>
+  <thead>
+    <tr><th>Requirement</th><th>Minimum</th><th>Recommended</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>Operating System</td><td>Any Linux with Bash</td><td>Kali Linux 2023+</td></tr>
+    <tr><td>Python</td><td>3.8</td><td>3.11+</td></tr>
+    <tr><td>Nmap</td><td>7.0</td><td>7.94+</td></tr>
+    <tr><td>Disk Space</td><td>~200 MB</td><td>500 MB (with ExploitDB mirror)</td></tr>
+    <tr><td>RAM</td><td>512 MB</td><td>2 GB+</td></tr>
+    <tr><td>Privileges</td><td>User (limited)</td><td>Root (full functionality)</td></tr>
+  </tbody>
+</table>
+
+<h3>System Dependencies</h3>
+<table>
+  <thead>
+    <tr><th>Package</th><th>Required</th><th>Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>nmap</code></td><td>Yes</td><td>Port scanning and service detection</td></tr>
+    <tr><td><code>python3</code> + <code>python3-venv</code></td><td>Yes</td><td>ExploitFinder runtime</td></tr>
+    <tr><td><code>exploitdb</code> / <code>searchsploit</code></td><td>Yes</td><td>Local ExploitDB search</td></tr>
+    <tr><td><code>metasploit-framework</code></td><td>No</td><td>Live Metasploit module lookups</td></tr>
+    <tr><td><code>arp-scan</code></td><td>No</td><td>ARP-based host discovery</td></tr>
+    <tr><td><code>netdiscover</code></td><td>No</td><td>Passive network discovery</td></tr>
+    <tr><td><code>fping</code></td><td>No</td><td>Fast parallel ping sweeps</td></tr>
+    <tr><td><code>masscan</code></td><td>No</td><td>Ultra-fast port scanning</td></tr>
+  </tbody>
+</table>
+
+<h3>Python Dependencies</h3>
+<table>
+  <thead>
+    <tr><th>Package</th><th>Version</th><th>Purpose</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><code>typer</code></td><td>≥ 0.9.0</td><td>CLI command framework</td></tr>
+    <tr><td><code>rich</code></td><td>≥ 13.0.0</td><td>Terminal UI (tables, progress bars, panels, colors)</td></tr>
+    <tr><td><code>lxml</code></td><td>≥ 4.9.0</td><td>Fast XML parsing</td></tr>
+    <tr><td><code>beautifulsoup4</code></td><td>≥ 4.11.0</td><td>HTML parsing for web scraping</td></tr>
+    <tr><td><code>requests</code></td><td>≥ 2.31.0</td><td>HTTP client for API calls (NVD, Vulners)</td></tr>
+    <tr><td><code>reportlab</code></td><td>≥ 4.0.0</td><td>PDF report generation with charts</td></tr>
+    <tr><td><code>cryptography</code></td><td>≥ 41.0.0</td><td>Fernet encryption for API key storage</td></tr>
+  </tbody>
+</table>
+
+<h1 id="security">28. Security Considerations</h1>
+
+<div class="box box-red">
+  <span class="box-title">⚠️ Ethical Use Only</span>
+  Hymapper 2.0 is designed for <strong>authorized penetration testing</strong> and <strong>security research</strong> only. Never use this tool against systems you do not own or have explicit written authorization to test. Unauthorized network scanning and exploitation is illegal in most jurisdictions.
+</div>
+
+<h3>Built-in Security Features</h3>
+<ul>
+  <li><strong>Privilege awareness:</strong> The tool checks root privileges and warns about limited functionality when running as a normal user.</li>
+  <li><strong>Encrypted API keys:</strong> PBKDF2 + Fernet encryption ensures API keys are never stored in plaintext.</li>
+  <li><strong>Timeout protection:</strong> Metasploit integration has a 10-second SIGALRM timeout to prevent hangs.</li>
+  <li><strong>Isolated Python environment:</strong> All Python dependencies run in a virtual environment, preventing system-wide package conflicts.</li>
+  <li><strong>No data exfiltration:</strong> All data stays local. API calls go only to official endpoints (NVD, Vulners).</li>
+</ul>
+
+<h3>Root Privileges</h3>
+<p>
+  Root access is recommended because Nmap requires it for:
+</p>
+<ul>
+  <li>SYN scans (<code>-sS</code>) — raw socket access</li>
+  <li>OS detection (<code>-O</code>) — custom TCP/IP fingerprinting</li>
+  <li>UDP scans (<code>-sU</code>) — ICMP error handling</li>
+  <li>Low port binding for some advanced techniques</li>
+</ul>
+<p>
+  Without root, the tool falls back to TCP Connect scans (<code>-sT</code>) which are slower and more detectable.
+</p>
+
+<h1 id="license-legal">29. License & Legal Notice</h1>
+
+<p>
+  Hymapper 2.0 is licensed under the <strong>GNU Affero General Public License v3.0 (AGPL-3.0)</strong>. This means:
+</p>
+
+<ul>
+  <li>You may use, modify, and distribute the software freely.</li>
+  <li>Any modifications must also be released under AGPL-3.0.</li>
+  <li>If you run a modified version as a network service, you must make the source code available to users of that service (AGPL §13).</li>
+  <li>The software comes with <strong>NO WARRANTY</strong> — use at your own risk.</li>
+</ul>
+
+<div class="box box-red no-break">
+  <span class="box-title">Legal Disclaimer</span>
+  <p>This tool is provided for <strong>educational and authorized security testing purposes only</strong>. The creator (Dhype7 / Abdullah Ibrahem) assumes no liability for misuse. Users are solely responsible for ensuring they have proper authorization before scanning any network or system. Violation of computer crime laws may result in criminal prosecution.</p>
+</div>
+
+<p class="small center" style="margin-top: 40px;">
+  — End of Document —<br>
+  Hymapper 2.0 · Created by Dhype7 (Abdullah Ibrahem) · AGPL-3.0<br>
+  Documentation generated March 2026
+</p>
+
+</body>
+</html>

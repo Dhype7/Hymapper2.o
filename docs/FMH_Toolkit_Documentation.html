@@ -1,0 +1,1865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ForensicsMainHand 2.0 — Complete Technical Documentation</title>
+<style>
+/* ══════════════════════════════════════════════════════════════
+   FMH-Toolkit Professional Documentation — Print-Optimized CSS
+   ══════════════════════════════════════════════════════════════ */
+
+@page {
+  size: A4;
+  margin: 22mm 18mm 24mm 18mm;
+  @bottom-center {
+    content: "ForensicsMainHand 2.0 — Technical Documentation";
+    font-size: 8pt;
+    color: #666;
+    font-family: 'Segoe UI', sans-serif;
+  }
+  @bottom-right {
+    content: counter(page);
+    font-size: 8pt;
+    color: #333;
+    font-family: 'Segoe UI', sans-serif;
+  }
+}
+
+@page :first {
+  @bottom-center { content: none; }
+  @bottom-right { content: none; }
+}
+
+:root {
+  --fmh-primary: #0ff;
+  --fmh-dark: #0a0e17;
+  --fmh-accent: #00e5ff;
+  --fmh-green: #00ff88;
+  --fmh-purple: #a855f7;
+  --fmh-red: #ff3366;
+  --fmh-yellow: #ffd600;
+  --fmh-border: #1a2332;
+  --fmh-panel: #0d1117;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+  font-size: 10.5pt;
+  line-height: 1.7;
+  color: #1a1a1a;
+  background: #fff;
+}
+
+/* ── Cover Page ─────────────────────────────────────────────── */
+.cover-page {
+  page-break-after: always;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: linear-gradient(160deg, #0a0e17 0%, #0d1a2d 30%, #0a1628 60%, #0f0a1e 100%);
+  color: #fff;
+  padding: 50px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cover-page::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 40px, rgba(0,255,255,0.03) 40px, rgba(0,255,255,0.03) 41px),
+    repeating-linear-gradient(90deg, transparent, transparent 40px, rgba(0,255,255,0.03) 40px, rgba(0,255,255,0.03) 41px);
+  pointer-events: none;
+}
+
+.cover-logo {
+  font-family: 'Courier New', monospace;
+  font-size: 11pt;
+  color: #0ff;
+  letter-spacing: 2px;
+  line-height: 1.3;
+  margin-bottom: 30px;
+  text-shadow: 0 0 8px rgba(0,255,255,0.5);
+  white-space: pre;
+}
+
+.cover-title {
+  font-size: 36pt;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+  background: linear-gradient(135deg, #0ff, #00e5ff, #a855f7);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cover-version {
+  font-size: 16pt;
+  color: #00e5ff;
+  font-weight: 600;
+  margin-bottom: 30px;
+  letter-spacing: 4px;
+}
+
+.cover-subtitle {
+  font-size: 14pt;
+  color: #94a3b8;
+  max-width: 600px;
+  line-height: 1.8;
+  margin-bottom: 50px;
+}
+
+.cover-divider {
+  width: 200px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #0ff, transparent);
+  margin: 0 auto 50px;
+}
+
+.cover-meta {
+  font-size: 10pt;
+  color: #64748b;
+  line-height: 2;
+}
+.cover-meta strong { color: #94a3b8; }
+
+.cover-badges {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 25px 0;
+}
+
+.cover-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 6px;
+  font-size: 9pt;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+.badge-python { background: rgba(0,255,136,0.15); color: #00ff88; border: 1px solid rgba(0,255,136,0.3); }
+.badge-react  { background: rgba(97,218,251,0.15); color: #61dafb; border: 1px solid rgba(97,218,251,0.3); }
+.badge-flask  { background: rgba(255,255,255,0.1); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.2); }
+.badge-ts     { background: rgba(49,120,198,0.15); color: #3178c6; border: 1px solid rgba(49,120,198,0.3); }
+.badge-agpl   { background: rgba(168,85,247,0.15); color: #a855f7; border: 1px solid rgba(168,85,247,0.3); }
+
+/* ── Table of Contents ──────────────────────────────────────── */
+.toc-page { page-break-after: always; padding: 40px 0; }
+
+.toc-title {
+  font-size: 22pt;
+  font-weight: 700;
+  color: #0a0e17;
+  margin-bottom: 8px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid #0a0e17;
+}
+
+.toc-list { list-style: none; padding: 0; margin-top: 20px; }
+.toc-list li { margin: 0; line-height: 1.4; }
+
+.toc-part {
+  font-size: 11pt;
+  font-weight: 700;
+  color: #0a0e17;
+  margin-top: 20px;
+  margin-bottom: 4px;
+  padding: 4px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.toc-item {
+  display: flex;
+  align-items: baseline;
+  padding: 3px 0 3px 24px;
+  font-size: 10pt;
+}
+.toc-item a {
+  color: #1e40af;
+  text-decoration: none;
+  font-weight: 500;
+}
+.toc-item a:hover { text-decoration: underline; }
+.toc-dots {
+  flex: 1;
+  border-bottom: 1px dotted #cbd5e1;
+  margin: 0 8px;
+  min-width: 30px;
+}
+.toc-page-num { color: #64748b; font-size: 9pt; font-weight: 600; }
+
+/* ── Section Headings ──────────────────────────────────────── */
+h1 {
+  font-size: 22pt;
+  font-weight: 800;
+  color: #0a0e17;
+  margin: 40px 0 16px;
+  padding-bottom: 8px;
+  border-bottom: 3px solid #0a0e17;
+  page-break-after: avoid;
+}
+
+h2 {
+  font-size: 15pt;
+  font-weight: 700;
+  color: #1e293b;
+  margin: 30px 0 10px;
+  padding-bottom: 5px;
+  border-bottom: 2px solid #e2e8f0;
+  page-break-after: avoid;
+}
+
+h3 {
+  font-size: 12pt;
+  font-weight: 700;
+  color: #334155;
+  margin: 22px 0 8px;
+  page-break-after: avoid;
+}
+
+h4 {
+  font-size: 10.5pt;
+  font-weight: 700;
+  color: #475569;
+  margin: 16px 0 6px;
+}
+
+/* ── Part Dividers ─────────────────────────────────────────── */
+.part-divider {
+  page-break-before: always;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 280px;
+  text-align: center;
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border: 2px solid #e2e8f0;
+  border-radius: 12px;
+  margin: 40px 0 30px;
+  padding: 60px 40px;
+}
+.part-divider .part-num {
+  font-size: 10pt;
+  font-weight: 700;
+  color: #64748b;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.part-divider .part-title {
+  font-size: 24pt;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+.part-divider .part-desc {
+  font-size: 11pt;
+  color: #64748b;
+  max-width: 500px;
+}
+
+/* ── Tables ────────────────────────────────────────────────── */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 14px 0 20px;
+  font-size: 9.5pt;
+  page-break-inside: auto;
+}
+thead { background: #0f172a; }
+th {
+  color: #fff;
+  font-weight: 600;
+  text-align: left;
+  padding: 8px 12px;
+  font-size: 9pt;
+  letter-spacing: 0.3px;
+}
+td {
+  padding: 7px 12px;
+  border-bottom: 1px solid #e2e8f0;
+  vertical-align: top;
+}
+tr:nth-child(even) { background: #f8fafc; }
+tr { page-break-inside: avoid; }
+
+/* ── Code Blocks ───────────────────────────────────────────── */
+code {
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 9pt;
+  background: #f1f5f9;
+  padding: 1px 5px;
+  border-radius: 3px;
+  color: #0f172a;
+}
+
+pre {
+  background: #0f172a;
+  color: #e2e8f0;
+  padding: 16px 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: 'Cascadia Code', 'Fira Code', 'Consolas', monospace;
+  font-size: 8.5pt;
+  line-height: 1.7;
+  margin: 12px 0 18px;
+  border-left: 4px solid #0ff;
+  page-break-inside: avoid;
+}
+pre code {
+  background: none;
+  padding: 0;
+  color: inherit;
+}
+
+.cmd-prefix { color: #00e5ff; }
+.comment { color: #64748b; font-style: italic; }
+.highlight { color: #00ff88; }
+.keyword { color: #a855f7; }
+.string { color: #ffd600; }
+
+/* ── Info Boxes ────────────────────────────────────────────── */
+.info-box {
+  padding: 14px 18px;
+  border-radius: 8px;
+  margin: 14px 0;
+  font-size: 9.5pt;
+  page-break-inside: avoid;
+}
+.info-box.blue   { background: #eff6ff; border-left: 4px solid #3b82f6; }
+.info-box.green  { background: #f0fdf4; border-left: 4px solid #22c55e; }
+.info-box.yellow { background: #fffbeb; border-left: 4px solid #eab308; }
+.info-box.red    { background: #fef2f2; border-left: 4px solid #ef4444; }
+.info-box.purple { background: #faf5ff; border-left: 4px solid #a855f7; }
+.info-box-title {
+  font-weight: 700;
+  margin-bottom: 4px;
+  font-size: 10pt;
+}
+
+/* ── Flow Diagrams ─────────────────────────────────────────── */
+.flow-diagram {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 18px 0;
+  page-break-inside: avoid;
+}
+.flow-box {
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 9pt;
+  text-align: center;
+  min-width: 100px;
+}
+.flow-arrow {
+  font-size: 16pt;
+  color: #64748b;
+  margin: 0 6px;
+}
+.flow-blue   { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+.flow-green  { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.flow-purple { background: #f3e8ff; color: #6b21a8; border: 1px solid #c4b5fd; }
+.flow-cyan   { background: #ecfeff; color: #155e75; border: 1px solid #67e8f9; }
+.flow-yellow { background: #fef9c3; color: #854d0e; border: 1px solid #fde047; }
+.flow-red    { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+.flow-dark   { background: #1e293b; color: #e2e8f0; border: 1px solid #475569; }
+
+/* ── Grid Layouts ──────────────────────────────────────────── */
+.grid-2col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 14px 0;
+}
+.grid-3col {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 14px;
+  margin: 14px 0;
+}
+
+.stat-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 16px;
+  text-align: center;
+  page-break-inside: avoid;
+}
+.stat-value {
+  font-size: 22pt;
+  font-weight: 800;
+  color: #0f172a;
+}
+.stat-label {
+  font-size: 9pt;
+  color: #64748b;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-top: 4px;
+}
+
+/* ── Feature Cards ─────────────────────────────────────────── */
+.feature-card {
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 14px 16px;
+  page-break-inside: avoid;
+}
+.feature-card h4 {
+  margin: 0 0 6px;
+  color: #0f172a;
+}
+.feature-card p {
+  font-size: 9pt;
+  color: #475569;
+  margin: 0;
+}
+
+/* ── Misc ──────────────────────────────────────────────────── */
+.tag {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 8pt;
+  font-weight: 600;
+  margin-right: 4px;
+  margin-bottom: 4px;
+}
+.tag-cyan   { background: #ecfeff; color: #0e7490; }
+.tag-green  { background: #f0fdf4; color: #15803d; }
+.tag-purple { background: #faf5ff; color: #7e22ce; }
+.tag-yellow { background: #fefce8; color: #a16207; }
+.tag-red    { background: #fef2f2; color: #dc2626; }
+.tag-blue   { background: #eff6ff; color: #1d4ed8; }
+
+p { margin: 8px 0; }
+ul, ol { margin: 8px 0 8px 22px; }
+li { margin: 3px 0; }
+strong { color: #0f172a; }
+a { color: #1e40af; }
+
+.file-tree {
+  font-family: 'Cascadia Code', monospace;
+  font-size: 8.5pt;
+  line-height: 1.6;
+}
+.file-tree .dir  { color: #1e40af; font-weight: 600; }
+.file-tree .file { color: #334155; }
+.file-tree .desc { color: #64748b; font-style: italic; }
+
+.section { margin-bottom: 20px; }
+
+.endpoint-table td:first-child {
+  font-family: 'Cascadia Code', monospace;
+  font-size: 8.5pt;
+  white-space: nowrap;
+  color: #0e7490;
+  font-weight: 600;
+}
+
+.page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+
+<!-- ════════════════════════════════════════════════════════════
+     COVER PAGE
+     ════════════════════════════════════════════════════════════ -->
+<div class="cover-page">
+  <div class="cover-logo">███████╗███╗   ███╗██╗  ██╗
+██╔════╝████╗ ████║██║  ██║
+█████╗  ██╔████╔██║███████║
+██╔══╝  ██║╚██╔╝██║██╔══██║
+██║     ██║ ╚═╝ ██║██║  ██║
+╚═╝     ╚═╝     ╚═╝╚═╝  ╚═╝</div>
+
+  <div class="cover-title">ForensicsMainHand</div>
+  <div class="cover-version">VERSION 2.0</div>
+
+  <div class="cover-divider"></div>
+
+  <div class="cover-subtitle">
+    Complete Technical Documentation<br>
+    All-in-One Cyber Forensics &amp; Security Toolkit<br>
+    <em>Offensive &amp; Defensive &middot; Open Source &middot; Local-First</em>
+  </div>
+
+  <div class="cover-badges">
+    <span class="cover-badge badge-python">Python 3.10+</span>
+    <span class="cover-badge badge-react">React 18</span>
+    <span class="cover-badge badge-flask">Flask 3.x</span>
+    <span class="cover-badge badge-ts">TypeScript</span>
+    <span class="cover-badge badge-agpl">AGPL-3.0</span>
+  </div>
+
+  <div class="cover-divider"></div>
+
+  <div class="cover-meta">
+    <strong>Created by</strong> Nurunim-Co &middot; dhype7<br>
+    <strong>Repository</strong> github.com/Dhype7/FMH-Toolkit<br>
+    <strong>License</strong> AGPL-3.0 with Commercial Restriction<br>
+    <strong>Total Codebase</strong> ~12,500 lines across Python, TypeScript, CSS &amp; Bash
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     TABLE OF CONTENTS
+     ════════════════════════════════════════════════════════════ -->
+<div class="toc-page">
+  <div class="toc-title">Table of Contents</div>
+  <ul class="toc-list">
+
+    <li class="toc-part">Part I — Overview</li>
+    <li class="toc-item"><a href="#s1">1. What is ForensicsMainHand?</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s2">2. Why FMH-Toolkit?</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s3">3. Target Audience</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s4">4. Module Overview &amp; Tool Count</a><span class="toc-dots"></span></li>
+
+    <li class="toc-part">Part II — Architecture</li>
+    <li class="toc-item"><a href="#s5">5. Technology Stack</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s6">6. Project File Tree</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s7">7. Codebase Statistics</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s8">8. System Architecture &amp; Data Flow</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s9">9. Frontend ↔ Backend Communication</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s10">10. Theming &amp; UI System</a><span class="toc-dots"></span></li>
+
+    <li class="toc-part">Part III — Backend (Flask / Python)</li>
+    <li class="toc-item"><a href="#s11">11. Application Entry Point — app.py</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s12">12. Configuration — settings.py</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s13">13. Cryptography Module</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s14">14. Photo Analyzer Module</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s15">15. File Analyzer Module</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s16">16. Web Analyzer Module</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s17">17. Advanced Hex Viewer Engine</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s18">18. API Route Reference</a><span class="toc-dots"></span></li>
+
+    <li class="toc-part">Part IV — Frontend (React / TypeScript)</li>
+    <li class="toc-item"><a href="#s19">19. Application Bootstrap &amp; Routing</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s20">20. Layout, Sidebar &amp; Navigation</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s21">21. Dashboard Page</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s22">22. Cryptography Page</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s23">23. Photo Analyzer Page</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s24">24. File Analyzer Page</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s25">25. Web Analyzer Page</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s26">26. Reusable Components</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s27">27. CyberBackground Canvas Engine</a><span class="toc-dots"></span></li>
+
+    <li class="toc-part">Part V — Operations &amp; Deployment</li>
+    <li class="toc-item"><a href="#s28">28. Installation Guide — install.sh</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s29">29. Launcher — launch.sh &amp; fmh Command</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s30">30. System Dependencies</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s31">31. Usage Workflow &amp; Examples</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s32">32. Security Considerations</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s33">33. License &amp; Legal</a><span class="toc-dots"></span></li>
+    <li class="toc-item"><a href="#s34">34. Credits</a><span class="toc-dots"></span></li>
+  </ul>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════
+     PART I — OVERVIEW
+     ════════════════════════════════════════════════════════════ -->
+<div class="part-divider">
+  <div class="part-num">Part I</div>
+  <div class="part-title">Overview</div>
+  <div class="part-desc">What ForensicsMainHand is, who it's for, and what it can do.</div>
+</div>
+
+<!-- Section 1 -->
+<h1 id="s1">1. What is ForensicsMainHand?</h1>
+
+<p><strong>ForensicsMainHand 2.0</strong> (FMH-Toolkit) is a powerful, locally-hosted web application that unifies <strong>50+ cybersecurity and digital forensics tools</strong> under a single modern interface. It is a complete rewrite of the original ForensicsMainHand, now built as a full-stack web application with a Python Flask backend and a React TypeScript frontend.</p>
+
+<p>The toolkit spans four major domains:</p>
+
+<div class="grid-2col">
+  <div class="feature-card">
+    <h4>🔐 Cryptography</h4>
+    <p>10 classical ciphers, 6 modern encryption algorithms (AES-256, RSA-2048, DES, Blowfish, RC4, OTP), encoding tools, Morse code with audio, hash computation &amp; identification, and brute-force attacks.</p>
+  </div>
+  <div class="feature-card">
+    <h4>📷 Photo Analyzer</h4>
+    <p>EXIF extraction, GPS location with reverse geocoding, 12+ steganography tools, binwalk analysis, OCR with preprocessing, QR/barcode reading, file carving, and a full hex viewer/editor with 12 analysis panels.</p>
+  </div>
+  <div class="feature-card">
+    <h4>📄 File Analyzer</h4>
+    <p>File type detection, entropy analysis, 14+ archive format support, password cracking via John the Ripper, recursive archive extraction, multi-tool steganography suite, and custom output directory support.</p>
+  </div>
+  <div class="feature-card">
+    <h4>🌐 Web Analyzer</h4>
+    <p>HTTP header inspection, DNS resolution, WHOIS lookup, port scanning, security header audit with A–F grading, XSS vulnerability detection, login page discovery, and login form brute-force testing.</p>
+  </div>
+</div>
+
+<div class="info-box blue">
+  <div class="info-box-title">Key Principle — Fully Local</div>
+  All processing happens entirely on your machine. No data is sent to any external service. No cloud dependencies. No subscriptions. No limits.
+</div>
+
+<!-- Section 2 -->
+<h2 id="s2">2. Why FMH-Toolkit?</h2>
+
+<p>Security professionals and CTF players typically juggle dozens of command-line tools, scripts, and web services. FMH-Toolkit consolidates all of these into one cohesive interface:</p>
+
+<ul>
+  <li><strong>No context switching</strong> — everything runs from one browser tab</li>
+  <li><strong>No cloud risk</strong> — sensitive forensic data never leaves your machine</li>
+  <li><strong>CTF-optimized</strong> — built-in flag detection across all modules (EXIF, strings, OCR, hex viewer)</li>
+  <li><strong>One-click analysis</strong> — CTF Auto-Analyzer runs every forensics tool on a file automatically</li>
+  <li><strong>Modern UI</strong> — dark cybersecurity theme with 5 switchable color schemes, Framer Motion animations, and a full-featured hex editor</li>
+  <li><strong>Self-contained</strong> — single <code>install.sh</code> handles everything from system packages to frontend build</li>
+</ul>
+
+<!-- Section 3 -->
+<h2 id="s3">3. Target Audience</h2>
+
+<table>
+  <thead><tr><th>Role</th><th>Use Cases</th></tr></thead>
+  <tbody>
+    <tr><td><strong>CTF Players</strong></td><td>Image steganography, flag extraction, crypto challenges, hex analysis, file carving</td></tr>
+    <tr><td><strong>Penetration Testers</strong></td><td>Web recon, port scanning, XSS testing, login brute-force, security header auditing</td></tr>
+    <tr><td><strong>Digital Forensics Analysts</strong></td><td>EXIF/metadata analysis, GPS tracking, file carving, entropy analysis, archive extraction</td></tr>
+    <tr><td><strong>Security Researchers</strong></td><td>Crypto analysis, hash identification, hex-level file inspection, stego detection</td></tr>
+    <tr><td><strong>Students &amp; Educators</strong></td><td>Learning cryptography, understanding file formats, hands-on forensics training</td></tr>
+  </tbody>
+</table>
+
+<!-- Section 4 -->
+<h2 id="s4">4. Module Overview &amp; Tool Count</h2>
+
+<div class="grid-3col">
+  <div class="stat-card"><div class="stat-value">50+</div><div class="stat-label">Tools &amp; Features</div></div>
+  <div class="stat-card"><div class="stat-value">4</div><div class="stat-label">Active Modules</div></div>
+  <div class="stat-card"><div class="stat-value">46</div><div class="stat-label">UI Tab Panels</div></div>
+</div>
+
+<table>
+  <thead><tr><th>Module</th><th>Tab Count</th><th>Capabilities</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Cryptography</strong></td><td>6</td><td>Classical ciphers (10), modern encryption (6), encoding, Morse + audio, hash tools, brute force</td></tr>
+    <tr><td><strong>Photo Analyzer</strong></td><td>12</td><td>EXIF, metadata, GPS, strings, steganography, binwalk, zsteg, OCR, QR/barcode, hex viewer, file carving, CTF auto</td></tr>
+    <tr><td><strong>File Analyzer</strong></td><td>10</td><td>File info, entropy, strings, hashes, archive extract/compress, file carving, stego suite, password cracking, recursive extract</td></tr>
+    <tr><td><strong>Web Analyzer</strong></td><td>8</td><td>HTTP headers, DNS, WHOIS, port scanning, security headers, XSS detection, login discovery, brute force</td></tr>
+    <tr><td><strong>Drive Analyzer</strong></td><td>—</td><td><em>Coming Soon</em></td></tr>
+    <tr><td><strong>PCAP Analyzer</strong></td><td>—</td><td><em>Coming Soon</em></td></tr>
+  </tbody>
+</table>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     PART II — ARCHITECTURE
+     ════════════════════════════════════════════════════════════ -->
+<div class="part-divider">
+  <div class="part-num">Part II</div>
+  <div class="part-title">Architecture</div>
+  <div class="part-desc">Tech stack, file structure, data flow, and system design.</div>
+</div>
+
+<!-- Section 5 -->
+<h1 id="s5">5. Technology Stack</h1>
+
+<table>
+  <thead><tr><th>Layer</th><th>Technology</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Backend Runtime</strong></td><td>Python 3.10+</td><td>Core language for all forensic logic</td></tr>
+    <tr><td><strong>Web Framework</strong></td><td>Flask 3.x + flask-cors</td><td>REST API server with CORS support</td></tr>
+    <tr><td><strong>Production Server</strong></td><td>Gunicorn</td><td>WSGI server (2 workers, 120s timeout)</td></tr>
+    <tr><td><strong>Frontend Framework</strong></td><td>React 18</td><td>Component-based UI</td></tr>
+    <tr><td><strong>Type System</strong></td><td>TypeScript 5.5</td><td>Type-safe frontend code</td></tr>
+    <tr><td><strong>Build Tool</strong></td><td>Vite 5.4</td><td>Fast dev server + build pipeline</td></tr>
+    <tr><td><strong>Styling</strong></td><td>Tailwind CSS 3.4</td><td>Utility-first CSS with custom theme</td></tr>
+    <tr><td><strong>Animation</strong></td><td>Framer Motion 11</td><td>Physics-based UI transitions</td></tr>
+    <tr><td><strong>HTTP Client</strong></td><td>Axios</td><td>API communication with interceptors</td></tr>
+    <tr><td><strong>Routing</strong></td><td>React Router v6</td><td>Client-side navigation</td></tr>
+    <tr><td><strong>Crypto Libraries</strong></td><td>cryptography + PyCryptodome</td><td>AES, RSA, DES, Blowfish (Python)</td></tr>
+    <tr><td><strong>Image Processing</strong></td><td>Pillow + OpenCV + NumPy</td><td>Image preprocessing for OCR/analysis</td></tr>
+    <tr><td><strong>Forensic Tools</strong></td><td>exiftool, steghide, binwalk, foremost, zsteg, tesseract</td><td>CLI tools invoked via subprocess</td></tr>
+    <tr><td><strong>DNS/Web</strong></td><td>dnspython, python-whois, BeautifulSoup4</td><td>DNS resolution, WHOIS, HTML parsing</td></tr>
+  </tbody>
+</table>
+
+<!-- Section 6 -->
+<h1 id="s6">6. Project File Tree</h1>
+
+<pre class="file-tree"><code><span class="dir">FMH-Toolkit/</span>
+├── <span class="file">install.sh</span>              <span class="desc"># One-command installer (336 lines)</span>
+├── <span class="file">launch.sh</span>              <span class="desc"># Auto-generated launcher script</span>
+├── <span class="file">LICENSE</span>                <span class="desc"># AGPL-3.0 with commercial restriction</span>
+├── <span class="file">README.md</span>              <span class="desc"># Project documentation</span>
+│
+├── <span class="dir">backend/</span>               <span class="desc"># Python Flask API (6,180 lines)</span>
+│   ├── <span class="file">app.py</span>             <span class="desc"># Flask entry point, routes, blueprints</span>
+│   ├── <span class="file">serve_frontend.py</span>  <span class="desc"># Static file serving helper</span>
+│   ├── <span class="file">requirements.txt</span>   <span class="desc"># 22 Python dependencies</span>
+│   ├── <span class="dir">config/</span>
+│   │   └── <span class="file">settings.py</span>    <span class="desc"># Global config, tool checks, CTF patterns</span>
+│   ├── <span class="dir">modules/</span>
+│   │   ├── <span class="dir">crypto/</span>        <span class="desc"># Cryptography engine (1,449 lines)</span>
+│   │   │   ├── <span class="file">routes.py</span>          <span class="desc"># 20+ API endpoints</span>
+│   │   │   ├── <span class="file">classical_ciphers.py</span>  <span class="desc"># 10 ciphers + Morse + hash</span>
+│   │   │   └── <span class="file">advanced_crypto.py</span>    <span class="desc"># AES, DES, RSA, Blowfish, RC4, OTP</span>
+│   │   ├── <span class="dir">photo_analyzer/</span> <span class="desc"># Image forensics (3,036 lines)</span>
+│   │   │   ├── <span class="file">routes.py</span>          <span class="desc"># 39 API endpoints</span>
+│   │   │   ├── <span class="file">exif_analyzer.py</span>   <span class="desc"># EXIF extraction &amp; suspicious detection</span>
+│   │   │   ├── <span class="file">location_analyzer.py</span> <span class="desc"># GPS + reverse geocoding</span>
+│   │   │   ├── <span class="file">metadata_analyzer.py</span> <span class="desc"># exiftool wrapper</span>
+│   │   │   ├── <span class="file">string_analyzer.py</span>  <span class="desc"># String extraction &amp; categorization</span>
+│   │   │   ├── <span class="file">steganography.py</span>   <span class="desc"># steghide + stegano</span>
+│   │   │   ├── <span class="file">binwalk_analyzer.py</span> <span class="desc"># Embedded data analysis</span>
+│   │   │   ├── <span class="file">zsteg_analyzer.py</span>  <span class="desc"># PNG/BMP LSB steganography</span>
+│   │   │   ├── <span class="file">ocr_analyzer.py</span>    <span class="desc"># Tesseract OCR + preprocessing</span>
+│   │   │   ├── <span class="file">qr_barcode_analyzer.py</span> <span class="desc"># QR/barcode decoding</span>
+│   │   │   ├── <span class="file">file_carving_analyzer.py</span> <span class="desc"># foremost + magic bytes</span>
+│   │   │   ├── <span class="file">hex_viewer.py</span>      <span class="desc"># Full hex editor engine (1,005 lines)</span>
+│   │   │   └── <span class="file">crypto_analyzer.py</span>  <span class="desc"># Multi-encoding auto-decoder</span>
+│   │   ├── <span class="dir">file_analyzer/</span>  <span class="desc"># File forensics (816 lines)</span>
+│   │   │   ├── <span class="file">routes.py</span>          <span class="desc"># 10 API endpoints</span>
+│   │   │   └── <span class="file">file_utils.py</span>      <span class="desc"># Core utilities (667 lines)</span>
+│   │   └── <span class="dir">web_analyzer/</span>   <span class="desc"># Web recon (359 lines)</span>
+│   │       ├── <span class="file">routes.py</span>          <span class="desc"># 8 API endpoints</span>
+│   │       └── <span class="file">tools.py</span>           <span class="desc"># Implementation functions</span>
+│   └── <span class="dir">utils/</span>             <span class="desc"># Shared utilities</span>
+│
+└── <span class="dir">frontend/</span>              <span class="desc"># React TypeScript UI (5,900 lines)</span>
+    ├── <span class="file">package.json</span>       <span class="desc"># 8 deps + 8 devDeps</span>
+    ├── <span class="file">vite.config.ts</span>     <span class="desc"># Vite build + API proxy</span>
+    ├── <span class="file">tailwind.config.js</span> <span class="desc"># Custom cyber theme</span>
+    ├── <span class="dir">src/</span>
+    │   ├── <span class="file">main.tsx</span>           <span class="desc"># React root + BrowserRouter</span>
+    │   ├── <span class="file">App.tsx</span>            <span class="desc"># Route definitions</span>
+    │   ├── <span class="dir">pages/</span>             <span class="desc"># Module pages</span>
+    │   │   ├── <span class="file">Dashboard.tsx</span>      <span class="desc"># Landing page + system status</span>
+    │   │   ├── <span class="file">CryptoPage.tsx</span>     <span class="desc"># Crypto toolkit (895 lines)</span>
+    │   │   ├── <span class="file">PhotoAnalyzerPage.tsx</span> <span class="desc"># Photo forensics (623 lines)</span>
+    │   │   ├── <span class="file">FileAnalyzerPage.tsx</span>  <span class="desc"># File analysis (465 lines)</span>
+    │   │   ├── <span class="file">WebAnalyzerPage.tsx</span>   <span class="desc"># Web recon (396 lines)</span>
+    │   │   └── <span class="file">ComingSoonPage.tsx</span>    <span class="desc"># Placeholder for future modules</span>
+    │   ├── <span class="dir">components/</span>        <span class="desc"># Reusable UI components</span>
+    │   │   ├── <span class="file">Layout.tsx</span>         <span class="desc"># Page shell + background layers</span>
+    │   │   ├── <span class="file">Sidebar.tsx</span>        <span class="desc"># Navigation + modals (793 lines)</span>
+    │   │   ├── <span class="file">ResultsPanel.tsx</span>   <span class="desc"># Terminal-style output</span>
+    │   │   ├── <span class="file">FileUpload.tsx</span>     <span class="desc"># Drag-and-drop upload</span>
+    │   │   ├── <span class="file">CyberBackground.tsx</span> <span class="desc"># Animated canvas</span>
+    │   │   └── <span class="file">HexViewerPanel.tsx</span>  <span class="desc"># Full hex editor UI (1,183 lines)</span>
+    │   ├── <span class="dir">utils/</span>
+    │   │   └── <span class="file">api.ts</span>             <span class="desc"># Axios client + upload helper</span>
+    │   └── <span class="dir">styles/</span>
+    │       └── <span class="file">globals.css</span>        <span class="desc"># Theme system (532 lines)</span>
+    └── <span class="dir">dist/</span>               <span class="desc"># Production build output</span></code></pre>
+
+<!-- Section 7 -->
+<h1 id="s7">7. Codebase Statistics</h1>
+
+<div class="grid-3col">
+  <div class="stat-card"><div class="stat-value" style="color:#3b82f6;">6,180</div><div class="stat-label">Backend Python Lines</div></div>
+  <div class="stat-card"><div class="stat-value" style="color:#61dafb;">5,369</div><div class="stat-label">Frontend TS/TSX Lines</div></div>
+  <div class="stat-card"><div class="stat-value" style="color:#a855f7;">531</div><div class="stat-label">CSS Lines</div></div>
+</div>
+<div class="grid-3col">
+  <div class="stat-card"><div class="stat-value" style="color:#22c55e;">408</div><div class="stat-label">Shell Script Lines</div></div>
+  <div class="stat-card"><div class="stat-value" style="color:#eab308;">77</div><div class="stat-label">API Endpoints</div></div>
+  <div class="stat-card"><div class="stat-value" style="color:#ef4444;">~12,500</div><div class="stat-label">Total Source Lines</div></div>
+</div>
+
+<table>
+  <thead><tr><th>Backend Module</th><th>Files</th><th>Lines</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>photo_analyzer</td><td>13</td><td>3,036</td><td>Image forensics — largest module</td></tr>
+    <tr><td>crypto</td><td>3</td><td>1,449</td><td>Cryptography engine</td></tr>
+    <tr><td>file_analyzer</td><td>2</td><td>816</td><td>General file forensics</td></tr>
+    <tr><td>web_analyzer</td><td>2</td><td>359</td><td>Web reconnaissance</td></tr>
+    <tr><td>Core (app.py + config)</td><td>3</td><td>262</td><td>App bootstrap + settings</td></tr>
+  </tbody>
+</table>
+
+<table>
+  <thead><tr><th>Frontend Component</th><th>Lines</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>HexViewerPanel.tsx</td><td>1,183</td><td>Largest component — full hex editor</td></tr>
+    <tr><td>CryptoPage.tsx</td><td>895</td><td>Cryptography page (6 tab panels)</td></tr>
+    <tr><td>Sidebar.tsx</td><td>793</td><td>Navigation + 5 modals</td></tr>
+    <tr><td>PhotoAnalyzerPage.tsx</td><td>623</td><td>Photo forensics (12 tabs)</td></tr>
+    <tr><td>FileAnalyzerPage.tsx</td><td>465</td><td>File analysis (10 tabs)</td></tr>
+    <tr><td>WebAnalyzerPage.tsx</td><td>396</td><td>Web recon (8 tabs)</td></tr>
+    <tr><td>globals.css</td><td>532</td><td>Theme system (5 color schemes)</td></tr>
+  </tbody>
+</table>
+
+<!-- Section 8 -->
+<h1 id="s8">8. System Architecture &amp; Data Flow</h1>
+
+<h3>High-Level Architecture</h3>
+
+<div class="flow-diagram">
+  <div class="flow-box flow-blue">Browser<br><small>React 18 + TS</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box flow-cyan">Vite Proxy / Static<br><small>:5000</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box flow-green">Flask API<br><small>Blueprints</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box flow-purple">Module Logic<br><small>Python</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box flow-dark">System Tools<br><small>CLI subprocess</small></div>
+</div>
+
+<h3>Request Lifecycle</h3>
+
+<ol>
+  <li><strong>User Action</strong> — User clicks a button or uploads a file in the React UI</li>
+  <li><strong>API Call</strong> — Axios sends a POST request to <code>/api/{module}/{action}</code></li>
+  <li><strong>Flask Routing</strong> — The request hits the appropriate Blueprint (crypto_bp, photo_bp, file_bp, web_bp)</li>
+  <li><strong>File Handling</strong> — If a file was uploaded, <code>save_uploaded_file()</code> saves it to <code>backend/uploads/</code> with collision-safe naming</li>
+  <li><strong>Module Logic</strong> — The route handler instantiates the appropriate analyzer class and calls its methods</li>
+  <li><strong>Tool Invocation</strong> — Many analyzers shell out to system tools (exiftool, steghide, binwalk, etc.) via <code>subprocess.run()</code></li>
+  <li><strong>Response</strong> — Results are returned as JSON; the React frontend renders them in the ResultsPanel or specialized UI components</li>
+</ol>
+
+<h3>Data Flow for File Analysis</h3>
+
+<div class="flow-diagram">
+  <div class="flow-box flow-blue">File Upload<br><small>react-dropzone</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box flow-cyan">FormData POST<br><small>Axios 300s timeout</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box flow-green">uploads/ dir<br><small>collision-safe save</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box flow-purple">Analyzer<br><small>class instance</small></div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box flow-yellow">JSON Result<br><small>to frontend</small></div>
+</div>
+
+<!-- Section 9 -->
+<h1 id="s9">9. Frontend ↔ Backend Communication</h1>
+
+<p>The frontend communicates with the backend through a centralized Axios client defined in <code>utils/api.ts</code>:</p>
+
+<pre><code><span class="keyword">const</span> api = axios.create({
+  baseURL: <span class="string">'/api'</span>,
+  timeout: <span class="highlight">120000</span>,    <span class="comment">// 2 minutes for normal requests</span>
+  headers: { <span class="string">'Content-Type'</span>: <span class="string">'application/json'</span> }
+});
+
+<span class="comment">// File uploads get a longer timeout</span>
+<span class="keyword">export const</span> uploadFile = <span class="keyword">async</span> (endpoint, file, extraData?) => {
+  <span class="keyword">const</span> formData = <span class="keyword">new</span> FormData();
+  formData.append(<span class="string">'file'</span>, file);
+  <span class="keyword">return</span> api.post(endpoint, formData, { timeout: <span class="highlight">300000</span> });  <span class="comment">// 5 minutes</span>
+};</code></pre>
+
+<div class="info-box green">
+  <div class="info-box-title">Development vs Production</div>
+  <strong>Development:</strong> Vite dev server on port 3000 proxies <code>/api</code> requests to Flask on port 5000.<br>
+  <strong>Production:</strong> Flask serves the built frontend from <code>frontend/dist/</code> — single port 5000.
+</div>
+
+<!-- Section 10 -->
+<h1 id="s10">10. Theming &amp; UI System</h1>
+
+<p>FMH-Toolkit features a custom "Cyber Forensics" visual theme with 5 switchable color schemes, all driven by CSS custom properties.</p>
+
+<h3>Color Themes</h3>
+<table>
+  <thead><tr><th>Theme</th><th>Primary</th><th>Accent</th><th>Glow</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Blue (Default)</strong></td><td>#00e5ff</td><td>#0ea5e9</td><td>cyan</td><td>Classic cybersecurity / Matrix aesthetic</td></tr>
+    <tr><td><strong>Red</strong></td><td>#ff3366</td><td>#dc2626</td><td>red</td><td>Offensive security / penetration testing</td></tr>
+    <tr><td><strong>Green</strong></td><td>#00ff88</td><td>#10b981</td><td>green</td><td>Terminal / hacker classic</td></tr>
+    <tr><td><strong>Yellow</strong></td><td>#ffd600</td><td>#eab308</td><td>amber</td><td>Warning / forensics attention</td></tr>
+    <tr><td><strong>White</strong></td><td>#e2e8f0</td><td>#94a3b8</td><td>white</td><td>High contrast / accessibility</td></tr>
+  </tbody>
+</table>
+
+<h3>Visual Elements</h3>
+<ul>
+  <li><strong>CyberBackground</strong> — Full-screen canvas with animated grid lines, Matrix rain (Japanese + binary characters), floating particles with mouse-repulsion physics, and a scanning line sweep</li>
+  <li><strong>CSS Animations</strong> — Scanline overlay, hex pattern, neon text glow, glitch effect, pulse ring, border gradient flow, matrix fall, and typing animation</li>
+  <li><strong>Custom Components</strong> — Glowing <code>.cyber-card</code> borders, terminal-style output panels, badge system (8 variants), tab system, drag-and-drop file zones, and styled data tables</li>
+  <li><strong>Typography</strong> — JetBrains Mono / Fira Code (monospace), Inter (sans-serif), Orbitron / Rajdhani (display/cyber headings)</li>
+</ul>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     PART III — BACKEND
+     ════════════════════════════════════════════════════════════ -->
+<div class="part-divider">
+  <div class="part-num">Part III</div>
+  <div class="part-title">Backend — Flask / Python</div>
+  <div class="part-desc">Every module, class, and function in the Python backend explained.</div>
+</div>
+
+<!-- Section 11 -->
+<h1 id="s11">11. Application Entry Point — app.py</h1>
+
+<p><code>backend/app.py</code> (149 lines) is the Flask application entry point. It handles:</p>
+
+<h3>Core Responsibilities</h3>
+<ul>
+  <li><strong>App initialization</strong> — Creates the Flask instance, configures 500 MB upload limit, enables CORS for all <code>/api/*</code> routes</li>
+  <li><strong>File upload handling</strong> — <code>save_uploaded_file()</code> saves uploaded files with collision-safe naming (appends _1, _2, etc.)</li>
+  <li><strong>Health endpoint</strong> — <code>GET /api/health</code> returns status and version</li>
+  <li><strong>Tool check</strong> — <code>GET /api/tools</code> reports which system tools are installed</li>
+  <li><strong>System diagnostics</strong> — <code>GET /api/system-check</code> performs a complete audit of system tools (17 checked), Python packages (16 checked), and system info (platform, Python version, architecture)</li>
+  <li><strong>Output directory</strong> — <code>GET/POST /api/settings/output-dir</code> for custom output path management</li>
+  <li><strong>Blueprint registration</strong> — Mounts all 4 module blueprints at their URL prefixes</li>
+  <li><strong>Frontend serving</strong> — In production, serves the built React app from <code>frontend/dist/</code></li>
+</ul>
+
+<h3>Blueprint Mounting</h3>
+<table>
+  <thead><tr><th>Blueprint</th><th>URL Prefix</th><th>Source</th></tr></thead>
+  <tbody>
+    <tr><td>crypto_bp</td><td>/api/crypto</td><td>modules/crypto/routes.py</td></tr>
+    <tr><td>photo_bp</td><td>/api/photo</td><td>modules/photo_analyzer/routes.py</td></tr>
+    <tr><td>file_bp</td><td>/api/file</td><td>modules/file_analyzer/routes.py</td></tr>
+    <tr><td>web_bp</td><td>/api/web</td><td>modules/web_analyzer/routes.py</td></tr>
+  </tbody>
+</table>
+
+<!-- Section 12 -->
+<h1 id="s12">12. Configuration — settings.py</h1>
+
+<p><code>backend/config/settings.py</code> (98 lines) defines the <code>Settings</code> class, which holds all application-wide configuration:</p>
+
+<table>
+  <thead><tr><th>Setting</th><th>Value</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>HOST</td><td>127.0.0.1</td><td>Bind address (localhost only)</td></tr>
+    <tr><td>PORT</td><td>5000</td><td>Server port</td></tr>
+    <tr><td>MAX_CONTENT_LENGTH</td><td>500 MB</td><td>Maximum upload file size</td></tr>
+    <tr><td>UPLOAD_FOLDER</td><td>backend/uploads/</td><td>Uploaded file storage</td></tr>
+    <tr><td>OUTPUT_FOLDER</td><td>backend/outputs/</td><td>Default output directory</td></tr>
+    <tr><td>CUSTOM_OUTPUT_DIR</td><td>None</td><td>User-configurable output path</td></tr>
+    <tr><td>CTF_PATTERNS</td><td>9 regex patterns</td><td>Flag detection: flag{}, CTF{}, HTB{}, picoCTF{}, THM{}, base64, hex, URLs, emails, IPs, hashes</td></tr>
+    <tr><td>TOOLS</td><td>8 tool commands</td><td>exiftool, steghide, binwalk, foremost, zsteg, strings, tesseract, hashcat</td></tr>
+  </tbody>
+</table>
+
+<h3>Key Methods</h3>
+<ul>
+  <li><code>check_tools()</code> — Returns dict of tool_name → is_available (uses <code>shutil.which</code>)</li>
+  <li><code>get_missing_tools()</code> — Returns list of tools not found on PATH</li>
+  <li><code>ensure_directories()</code> — Creates upload, output, and custom output directories</li>
+  <li><code>set_output_dir(path)</code> — Sets a custom output directory (with expansion and creation)</li>
+</ul>
+
+<!-- Section 13 -->
+<h1 id="s13">13. Cryptography Module</h1>
+
+<p>The crypto module spans 3 files (1,449 lines) and exposes 20+ API endpoints through <code>crypto_bp</code>.</p>
+
+<h3>13.1 Classical Ciphers — classical_ciphers.py (741 lines)</h3>
+
+<h4>BinaryCipher Class</h4>
+<p>Handles all text/binary/hex/ASCII conversions:</p>
+<table>
+  <thead><tr><th>Method</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>text_to_binary / binary_to_text</td><td>8-bit binary ↔ text (validates 0/1 only, multiple of 8)</td></tr>
+    <tr><td>text_to_ascii / ascii_to_text</td><td>Space-delimited decimal ↔ characters</td></tr>
+    <tr><td>text_to_hex / hex_to_text</td><td>Two-digit hex ↔ characters</td></tr>
+    <tr><td>binary_to_hex / hex_to_binary</td><td>Cross-conversion via text intermediary</td></tr>
+  </tbody>
+</table>
+
+<h4>XORCipher Class</h4>
+<p>Multi-byte and single-byte XOR encryption/decryption. Encrypts to hex output; decrypts from hex input.</p>
+
+<h4>ClassicalCiphers Class — 10 Cipher Implementations</h4>
+<table>
+  <thead><tr><th>Cipher</th><th>Key Parameter</th><th>Algorithm</th></tr></thead>
+  <tbody>
+    <tr><td>Caesar</td><td>Integer shift (0–25)</td><td>Character rotation preserving case</td></tr>
+    <tr><td>ROT13</td><td>None (fixed shift=13)</td><td>Caesar with shift 13 (self-inverse)</td></tr>
+    <tr><td>Atbash</td><td>None</td><td>Alphabet reversal (A↔Z, B↔Y, self-inverse)</td></tr>
+    <tr><td>Vigenère</td><td>Alphabetic key</td><td>Polyalphabetic substitution, key cycling</td></tr>
+    <tr><td>Affine</td><td>a, b (a coprime to 26)</td><td>E(x) = (ax + b) mod 26, modular inverse for decrypt</td></tr>
+    <tr><td>Playfair</td><td>Keyword</td><td>5×5 matrix, digraph substitution, J→I merge</td></tr>
+    <tr><td>Rail Fence</td><td>Number of rails</td><td>Zigzag transposition cipher</td></tr>
+    <tr><td>Substitution</td><td>26-char key</td><td>Monoalphabetic substitution</td></tr>
+    <tr><td>Bacon</td><td>None</td><td>5-bit 'a'/'b' encoding per letter</td></tr>
+    <tr><td>Scytale</td><td>Diameter</td><td>Ancient columnar transposition</td></tr>
+  </tbody>
+</table>
+
+<h4>Analysis &amp; Attack Functions</h4>
+<ul>
+  <li><code>frequency_analysis(text)</code> — Letter frequency counting for cryptanalysis</li>
+  <li><code>caesar_brute_force(text)</code> — All 25 shifts</li>
+  <li><code>rail_fence_brute_force(text)</code> — All rails from 2 to max</li>
+  <li><code>xor_brute_force_single_byte(bytes)</code> — All 256 byte keys, ranked by printable score</li>
+  <li><code>playfair_dictionary_attack(text, wordlist)</code> — Try each word as key, ranked by score</li>
+</ul>
+
+<h4>Morse Code Functions</h4>
+<ul>
+  <li><code>text_to_morse(text)</code> / <code>morse_to_text(morse)</code> — Full alphabet + digits + punctuation</li>
+  <li><code>morse_to_audio(morse, freq, wpm)</code> — Generates WAV audio bytes using NumPy sine waves with configurable frequency and words-per-minute</li>
+  <li><code>audio_to_morse(filepath)</code> — Detects Morse from WAV/MP3 audio using envelope detection, thresholding, and duration classification</li>
+</ul>
+
+<h4>Hash Functions</h4>
+<ul>
+  <li><code>identify_hash_type(hash_str)</code> — Pattern matching for 10+ hash types (MD5, SHA-1/256/512, bcrypt, DES crypt, PHPass, etc.) with hashcat mode output</li>
+  <li><code>compute_hash(data, algorithm)</code> — Supports MD5 through BLAKE2b/s via <code>hashlib</code></li>
+  <li><code>compute_hmac(data, key, algorithm)</code> — HMAC computation</li>
+</ul>
+
+<h3>13.2 Advanced Cryptography — advanced_crypto.py (273 lines)</h3>
+
+<table>
+  <thead><tr><th>Algorithm</th><th>Library</th><th>Details</th></tr></thead>
+  <tbody>
+    <tr><td>AES-256</td><td>cryptography</td><td>CBC mode, PKCS7 padding, configurable key size (128/192/256)</td></tr>
+    <tr><td>DES</td><td>PyCryptodome</td><td>CBC mode, 8-byte key/IV</td></tr>
+    <tr><td>Blowfish</td><td>cryptography</td><td>CBC mode, configurable key size</td></tr>
+    <tr><td>RSA-2048</td><td>cryptography</td><td>OAEP + SHA-256 + MGF1, PEM format keys</td></tr>
+    <tr><td>RC4</td><td>Manual implementation</td><td>KSA + PRGA stream cipher (educational)</td></tr>
+    <tr><td>One-Time Pad</td><td>Pure Python</td><td>XOR with random key ≥ message length</td></tr>
+  </tbody>
+</table>
+
+<p>Each algorithm exposes three functions: <code>generate_key()</code>, <code>encrypt()</code>, <code>decrypt()</code>. All use base64 encoding for key/ciphertext transport over JSON.</p>
+
+<h3>13.3 Base Encoding</h3>
+<p><code>base_encode(data, mode)</code> and <code>base_decode(data, mode)</code> — Support Base64, Base32, and Base16 encoding/decoding.</p>
+
+<!-- Section 14 -->
+<h1 id="s14">14. Photo Analyzer Module</h1>
+
+<p>The largest backend module with 13 files, 3,036 lines, and 39 API endpoints. Covers every aspect of image forensics.</p>
+
+<h3>14.1 EXIF Analyzer — exif_analyzer.py (185 lines)</h3>
+<p>Uses the <code>exifread</code> library to extract and analyze EXIF metadata from images.</p>
+
+<table>
+  <thead><tr><th>Method</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>extract_exif()</td><td>Read all EXIF tags into a dict</td></tr>
+    <tr><td>get_device_info()</td><td>Camera make, model, software, lens</td></tr>
+    <tr><td>get_date_time_info()</td><td>Original, digitized, and modified timestamps</td></tr>
+    <tr><td>get_camera_settings()</td><td>Exposure, aperture, ISO, flash, white balance</td></tr>
+    <tr><td>deep_scan()</td><td>Adds thumbnails, maker notes, interop, file-level info</td></tr>
+    <tr><td>find_suspicious()</td><td>Detects editing software (Photoshop/GIMP), date inconsistencies, GPS privacy risks, CTF flags in EXIF fields, stripped metadata</td></tr>
+  </tbody>
+</table>
+
+<h3>14.2 Location Analyzer — location_analyzer.py (97 lines)</h3>
+<p>Extracts GPS coordinates from EXIF data, generates Google Maps URLs, and performs reverse geocoding via <code>geopy</code> Nominatim.</p>
+
+<h3>14.3 Metadata Analyzer — metadata_analyzer.py (176 lines)</h3>
+<p>Wraps the <code>exiftool</code> CLI for comprehensive metadata extraction. The deep scan mode runs <code>exiftool -v2</code> (verbose) and <code>exiftool -G</code> (grouped by category). Includes CTF flag detection in metadata fields and edit history analysis via XMP.</p>
+
+<h3>14.4 String Analyzer — string_analyzer.py (94 lines)</h3>
+<p>Uses the system <code>strings</code> command to extract printable strings from binary files. Features regex grep search, CTF pattern matching using 9 regex patterns from Settings, and automatic categorization into: URLs, emails, IPs, flags, base64, hashes, paths, and interesting strings.</p>
+
+<h3>14.5 Steganography — steganography.py (151 lines)</h3>
+<p>Dual-tool steganography analysis using <code>steghide</code> (CLI) and <code>stegano</code> (Python library):</p>
+<ul>
+  <li><strong>Inject text/file</strong> — Embed data into images via steghide (with optional password)</li>
+  <li><strong>Extract data</strong> — Retrieve hidden content (returns UTF-8 text or base64 binary)</li>
+  <li><strong>Detect</strong> — Check if steganographic content exists</li>
+  <li><strong>LSB detection</strong> — Python-based LSB analysis via stegano library</li>
+</ul>
+
+<h3>14.6 Binwalk Analyzer — binwalk_analyzer.py (115 lines)</h3>
+<p>Wraps the <code>binwalk</code> CLI for embedded data analysis. Offers basic scan, deep scan (signatures + opcodes), signature-only scan, and file extraction to a custom output directory.</p>
+
+<h3>14.7 Zsteg Analyzer — zsteg_analyzer.py (151 lines)</h3>
+<p>PNG/BMP steganography analysis using the <code>zsteg</code> Ruby tool. Supports LSB scan, MSB scan, all-channels scan, specific bit/channel scanning (e.g., <code>1b,rgb,lsb</code>), and data extraction with printability analysis.</p>
+
+<h3>14.8 OCR Analyzer — ocr_analyzer.py (116 lines)</h3>
+<p>Tesseract-based optical character recognition with an advanced preprocessing pipeline:</p>
+<ol>
+  <li>Load image with Pillow</li>
+  <li>Convert to grayscale</li>
+  <li>Enhance contrast (factor 2.0)</li>
+  <li>Sharpen image</li>
+  <li>Apply binary thresholding</li>
+  <li>Run Tesseract OCR</li>
+</ol>
+<p>Supports 8 languages and includes CTF flag pattern detection (6 flag formats).</p>
+
+<h3>14.9 QR/Barcode Analyzer — qr_barcode_analyzer.py (108 lines)</h3>
+<p>Uses <code>pyzbar</code> and PIL for QR code and barcode detection/decoding. Includes preprocessing (grayscale + contrast enhancement) for difficult scans, and content-type classification (URL, email, flag, vcard, text).</p>
+
+<h3>14.10 File Carving Analyzer — file_carving_analyzer.py (140 lines)</h3>
+<p>Three carving approaches with automatic fallback:</p>
+<ol>
+  <li><strong>foremost</strong> — CLI tool for signature-based carving</li>
+  <li><strong>binwalk</strong> — Extraction via <code>binwalk -e</code></li>
+  <li><strong>Magic byte scanner</strong> — Custom Python scanner for 12 file signatures (JPEG, PNG, GIF, ZIP, PDF, RAR, GZIP, BZIP2, 7-Zip, ICO, EXE/DLL, ELF)</li>
+</ol>
+
+<h3>14.11 Crypto Analyzer — crypto_analyzer.py (164 lines)</h3>
+<p>Multi-encoding auto-decoder for text found during forensic analysis. The <code>auto_decode()</code> method tries Base64 → Base32 → Hex → ROT13 → Binary → Morse in sequence, returning ranked results by confidence. Also supports Caesar cipher brute-force with printability scoring.</p>
+
+<!-- Section 15 -->
+<h1 id="s15">15. File Analyzer Module</h1>
+
+<p>Two files (816 lines), 10 API endpoints. General-purpose file forensics — not image-specific.</p>
+
+<h3>15.1 FileUtils — file_utils.py (667 lines)</h3>
+
+<p>The core utility class powering the File Analyzer module. All methods are <code>@staticmethod</code>.</p>
+
+<table>
+  <thead><tr><th>Method</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>get_file_info()</td><td>Name, size (human-readable), MIME (python-magic), file description, permissions (octal + rwx), hashes</td></tr>
+    <tr><td>compute_hashes()</td><td>MD5, SHA-1, SHA-256, SHA-512, SHA3-256, BLAKE2b</td></tr>
+    <tr><td>calculate_entropy()</td><td>Shannon entropy with interpretation labels + optional windowed entropy with Unicode bargraph visualization</td></tr>
+    <tr><td>extract_strings()</td><td>ASCII + Unicode mode, unique filter, substring filter; regex-based on raw bytes</td></tr>
+    <tr><td>extract_archive()</td><td>14+ formats (ZIP, TAR, GZ, BZ2, XZ, RAR, 7z, LZMA, ZST, LZ4); password support for ZIP/RAR/7z</td></tr>
+    <tr><td>compress_file()</td><td>9 formats (ZIP, 7z, TAR, GZ, BZ2, XZ, ZST, LZ4, RAR) with password encryption</td></tr>
+    <tr><td>crack_archive_password()</td><td>Uses zip2john/rar2john/7z2john + John the Ripper with a wordlist</td></tr>
+    <tr><td>recursive_extract()</td><td>Nested archive extraction up to configurable depth, with cycle detection via realpath</td></tr>
+    <tr><td>file_carving()</td><td>foremost CLI or custom magic-byte Python carver (12 types with start+end markers)</td></tr>
+    <tr><td>analyze_steganography()</td><td>7-tool suite: exiftool, binwalk, strings, zsteg, steghide, outguess, appended data detection</td></tr>
+  </tbody>
+</table>
+
+<div class="info-box yellow">
+  <div class="info-box-title">Appended Data Detection</div>
+  <code>_detect_appended_data()</code> detects data after JPEG EOI marker (<code>FF D9</code>) or PNG IEND chunk — a common steganography hiding technique used in CTF challenges.
+</div>
+
+<h3>15.2 Archive Format Support</h3>
+<table>
+  <thead><tr><th>Format</th><th>Extract</th><th>Compress</th><th>Password</th><th>Library</th></tr></thead>
+  <tbody>
+    <tr><td>ZIP</td><td>✓</td><td>✓</td><td>✓</td><td>zipfile / pyzipper</td></tr>
+    <tr><td>TAR / TAR.GZ / TAR.BZ2 / TAR.XZ</td><td>✓</td><td>✓</td><td>—</td><td>tarfile</td></tr>
+    <tr><td>RAR</td><td>✓</td><td>✓</td><td>✓</td><td>rarfile / unrar CLI</td></tr>
+    <tr><td>7-Zip</td><td>✓</td><td>✓</td><td>✓</td><td>py7zr</td></tr>
+    <tr><td>GZ / BZ2 / XZ / LZMA</td><td>✓</td><td>✓</td><td>—</td><td>gzip / bz2 / lzma</td></tr>
+    <tr><td>Zstandard (ZST)</td><td>✓</td><td>✓</td><td>—</td><td>zstandard</td></tr>
+    <tr><td>LZ4</td><td>✓</td><td>✓</td><td>—</td><td>lz4.frame</td></tr>
+  </tbody>
+</table>
+
+<!-- Section 16 -->
+<h1 id="s16">16. Web Analyzer Module</h1>
+
+<p>Two files (359 lines), 8 API endpoints for web reconnaissance and security testing.</p>
+
+<h3>16.1 Web Tools — tools.py (285 lines)</h3>
+
+<table>
+  <thead><tr><th>Function</th><th>Description</th><th>Key Libraries</th></tr></thead>
+  <tbody>
+    <tr><td>get_headers(url)</td><td>Fetch HTTP response headers, status code, final URL</td><td>requests</td></tr>
+    <tr><td>resolve_domain(domain)</td><td>Full DNS resolution: A, AAAA, CNAME, MX, TXT, NS records</td><td>dnspython</td></tr>
+    <tr><td>whois_lookup(domain)</td><td>WHOIS data: registrar, dates, name servers, status</td><td>python-whois</td></tr>
+    <tr><td>detect_xss(url, param)</td><td>Tests 8 XSS payloads (script, svg, img, body, iframe, details, etc.) against a URL parameter</td><td>requests</td></tr>
+    <tr><td>port_scan(domain, ports)</td><td>TCP connect scan of 18 common ports with service identification and banner grabbing</td><td>socket</td></tr>
+    <tr><td>check_security_headers(url)</td><td>Audits 7 security headers (CSP, HSTS, X-Content-Type-Options, etc.); calculates score and A/B/C/F grade</td><td>requests</td></tr>
+    <tr><td>discover_login_pages(url)</td><td>Probes 13 common login paths; uses BeautifulSoup to detect password fields</td><td>requests, bs4</td></tr>
+    <tr><td>brute_force_login(url, ...)</td><td>Session-based POST brute-force with success keyword detection (welcome, dashboard, logout, etc.)</td><td>requests (sessions)</td></tr>
+  </tbody>
+</table>
+
+<div class="info-box red">
+  <div class="info-box-title">Ethical Use Warning</div>
+  XSS detection, port scanning, login discovery, and brute-force features are intended for <strong>authorized security testing only</strong>. Always ensure you have explicit permission before testing against any system.
+</div>
+
+<!-- Section 17 -->
+<h1 id="s17">17. Advanced Hex Viewer Engine</h1>
+
+<p><code>hex_viewer.py</code> (1,005 lines) is the most complex single file in the backend — a comprehensive forensic hex viewer/editor rivaling standalone tools.</p>
+
+<h3>Core Capabilities</h3>
+
+<div class="grid-2col">
+  <div class="feature-card">
+    <h4>Hex Dump</h4>
+    <p>Ghex-style display: offset column, 16-byte hex split into two 8-byte groups, ASCII column, row metadata for navigation.</p>
+  </div>
+  <div class="feature-card">
+    <h4>Data Inspector</h4>
+    <p>Inspect any byte as: uint8/16/32/64, int8/16/32/64 (LE+BE), float32/64, binary, octal, char, UTF-8 preview.</p>
+  </div>
+  <div class="feature-card">
+    <h4>Search Engine</h4>
+    <p>Search by hex, ASCII, or regex. Results with surrounding context and jump-to-offset navigation.</p>
+  </div>
+  <div class="feature-card">
+    <h4>Structure Overlay</h4>
+    <p>Color-coded file structure regions for PNG, JPEG, PE, ELF, and PDF file formats. Dynamic chunk/marker scanning for PNG and JPEG.</p>
+  </div>
+  <div class="feature-card">
+    <h4>Entropy Analysis</h4>
+    <p>Shannon entropy per configurable block size + overall file entropy calculation.</p>
+  </div>
+  <div class="feature-card">
+    <h4>Byte Histogram</h4>
+    <p>Full 256-byte frequency distribution with top-20 most frequent bytes.</p>
+  </div>
+  <div class="feature-card">
+    <h4>File Type Detection</h4>
+    <p>Multi-heuristic approach: magic bytes (fuzzy), internal markers, extension check, trailer search, string hints, entropy range — outputs ranked candidates with confidence scores.</p>
+  </div>
+  <div class="feature-card">
+    <h4>Header Auto-Repair</h4>
+    <p>Automatically corrects corrupted file headers. Supports JPEG APP markers, PNG IHDR tags, and more. Saves corrected copy with change log.</p>
+  </div>
+</div>
+
+<h3>Additional Features</h3>
+<ul>
+  <li><strong>XOR Brute-Force</strong> — Single-byte XOR brute-force on arbitrary file regions, returns top-20 by printable byte ratio</li>
+  <li><strong>CTF Flag Scanning</strong> — Regex search for flag{}, ctf{}, HTB{}, picoCTF{}, DUCTF{}, pwn{}, KEY{}, and base64 blobs</li>
+  <li><strong>Export Selection</strong> — Export data in hex, C array, Python repr, base64, or raw binary format</li>
+  <li><strong>Hash Computation</strong> — MD5, SHA-1, SHA-256, CRC32 on full file or selected region</li>
+  <li><strong>Embedded File Detection</strong> — Locate all embedded file signatures (19 magic byte patterns)</li>
+  <li><strong>Region Comparison</strong> — Byte-by-byte diff of two file regions</li>
+  <li><strong>Byte Patching</strong> — Apply arbitrary byte edits and write back to file</li>
+</ul>
+
+<h3>Supported File Type Database (HEADER_DB)</h3>
+<p>Full header definitions for 12 file types including magic bytes, correct headers, markers, extensions, trailers, entropy ranges, and string hints. Used for advanced file type detection and header auto-repair.</p>
+
+<!-- Section 18 -->
+<div class="page-break"></div>
+<h1 id="s18">18. API Route Reference</h1>
+
+<p>Complete listing of all 77 API endpoints across the 4 module blueprints.</p>
+
+<h3>Core Routes (app.py)</h3>
+<table class="endpoint-table">
+  <thead><tr><th>Endpoint</th><th>Method</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>/api/health</td><td>GET</td><td>Health check + version</td></tr>
+    <tr><td>/api/tools</td><td>GET</td><td>Available/missing system tools</td></tr>
+    <tr><td>/api/system-check</td><td>GET</td><td>Full system diagnostic</td></tr>
+    <tr><td>/api/settings/output-dir</td><td>GET/POST</td><td>Output directory management</td></tr>
+  </tbody>
+</table>
+
+<h3>Crypto Routes — /api/crypto/*</h3>
+<table class="endpoint-table">
+  <thead><tr><th>Endpoint</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>/classical</td><td>10 classical ciphers (encrypt/decrypt)</td></tr>
+    <tr><td>/binary</td><td>8 binary/hex/ASCII conversion operations</td></tr>
+    <tr><td>/xor</td><td>XOR encrypt/decrypt (single/multi-byte)</td></tr>
+    <tr><td>/xor/bruteforce</td><td>XOR single-byte brute-force</td></tr>
+    <tr><td>/caesar/bruteforce</td><td>Caesar all-25-shifts brute-force</td></tr>
+    <tr><td>/railfence/bruteforce</td><td>Rail Fence brute-force</td></tr>
+    <tr><td>/frequency</td><td>Letter frequency analysis</td></tr>
+    <tr><td>/generate-key</td><td>Key generation for any cipher type</td></tr>
+    <tr><td>/aes, /blowfish, /des, /rsa, /rc4, /otp</td><td>Advanced crypto operations</td></tr>
+    <tr><td>/base</td><td>Base64/32/16 encode/decode</td></tr>
+    <tr><td>/morse, /morse/audio, /morse/audio-decode</td><td>Morse code text/audio operations</td></tr>
+    <tr><td>/dots</td><td>Dots cipher (ASCII binary)</td></tr>
+    <tr><td>/playfair/bruteforce</td><td>Playfair dictionary attack</td></tr>
+    <tr><td>/hash</td><td>Hash compute, identify, HMAC</td></tr>
+  </tbody>
+</table>
+
+<h3>Photo Analyzer Routes — /api/photo/*</h3>
+<table class="endpoint-table">
+  <thead><tr><th>Endpoint</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>/exif, /exif/deep, /exif/suspicious</td><td>EXIF analysis (3 modes)</td></tr>
+    <tr><td>/location</td><td>GPS extraction + reverse geocoding</td></tr>
+    <tr><td>/metadata, /metadata/deep, /metadata/suspicious</td><td>Exiftool metadata (3 modes)</td></tr>
+    <tr><td>/strings, /strings/grep</td><td>String extraction + regex grep</td></tr>
+    <tr><td>/steganography/detect, /extract, /inject, /lsb</td><td>Steganography suite (4 endpoints)</td></tr>
+    <tr><td>/binwalk, /binwalk/file-types, /binwalk/deep</td><td>Binwalk analysis (3 modes)</td></tr>
+    <tr><td>/zsteg, /zsteg/lsb, /msb, /all-channels, /channel, /extract</td><td>Zsteg analysis (6 modes)</td></tr>
+    <tr><td>/ocr, /ocr/flags</td><td>OCR + CTF flag detection</td></tr>
+    <tr><td>/qrcode</td><td>QR/barcode detection</td></tr>
+    <tr><td>/crypto-analyze</td><td>Multi-encoding auto-decoder</td></tr>
+    <tr><td>/carving, /carving/signatures, /carving/foremost, /carving/binwalk</td><td>File carving (4 modes)</td></tr>
+    <tr><td>/hex/* (18 endpoints)</td><td>Full hex viewer/editor API</td></tr>
+    <tr><td>/ctf-auto</td><td>One-click run-all CTF analysis</td></tr>
+  </tbody>
+</table>
+
+<h3>File Analyzer Routes — /api/file/*</h3>
+<table class="endpoint-table">
+  <thead><tr><th>Endpoint</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>/info</td><td>File info (size, MIME, permissions, hashes)</td></tr>
+    <tr><td>/entropy</td><td>Entropy calculation (windowed optional)</td></tr>
+    <tr><td>/strings</td><td>String extraction (ASCII/Unicode/filter)</td></tr>
+    <tr><td>/hashes</td><td>MD5, SHA-1/256/512, SHA3, BLAKE2b</td></tr>
+    <tr><td>/extract</td><td>Archive extraction (14+ formats, password)</td></tr>
+    <tr><td>/compress</td><td>File compression (9 formats, password)</td></tr>
+    <tr><td>/carve</td><td>File carving (foremost or magic-byte)</td></tr>
+    <tr><td>/crack-password</td><td>John the Ripper password cracking</td></tr>
+    <tr><td>/recursive-extract</td><td>Nested archive extraction (depth control)</td></tr>
+    <tr><td>/stego</td><td>7-tool steganography suite</td></tr>
+  </tbody>
+</table>
+
+<h3>Web Analyzer Routes — /api/web/*</h3>
+<table class="endpoint-table">
+  <thead><tr><th>Endpoint</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>/headers</td><td>HTTP response headers</td></tr>
+    <tr><td>/resolve</td><td>DNS resolution (A, AAAA, CNAME, MX, TXT, NS)</td></tr>
+    <tr><td>/whois</td><td>Domain WHOIS lookup</td></tr>
+    <tr><td>/ports</td><td>TCP port scanning</td></tr>
+    <tr><td>/security-headers</td><td>Security header audit (A–F grade)</td></tr>
+    <tr><td>/xss</td><td>XSS vulnerability detection</td></tr>
+    <tr><td>/discover-login</td><td>Login page discovery</td></tr>
+    <tr><td>/brute-force</td><td>Login brute-force</td></tr>
+  </tbody>
+</table>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     PART IV — FRONTEND
+     ════════════════════════════════════════════════════════════ -->
+<div class="part-divider">
+  <div class="part-num">Part IV</div>
+  <div class="part-title">Frontend — React / TypeScript</div>
+  <div class="part-desc">Every page, component, and visual system in the React UI explained.</div>
+</div>
+
+<!-- Section 19 -->
+<h1 id="s19">19. Application Bootstrap &amp; Routing</h1>
+
+<h3>Entry Point — main.tsx</h3>
+<p>The application renders inside <code>React.StrictMode</code> with a <code>BrowserRouter</code> for client-side routing and a globally-configured toast notification system (dark cyber theme, JetBrains Mono font, cyan/red icon colors).</p>
+
+<h3>Route Definitions — App.tsx</h3>
+<table>
+  <thead><tr><th>Path</th><th>Component</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td><code>/</code></td><td>Dashboard</td><td>Landing page with module cards and system status</td></tr>
+    <tr><td><code>/crypto</code></td><td>CryptoPage</td><td>Cryptography toolkit</td></tr>
+    <tr><td><code>/photo</code></td><td>PhotoAnalyzerPage</td><td>Photo/image forensics</td></tr>
+    <tr><td><code>/file</code></td><td>FileAnalyzerPage</td><td>General file analysis</td></tr>
+    <tr><td><code>/web</code></td><td>WebAnalyzerPage</td><td>Web reconnaissance</td></tr>
+    <tr><td><code>/drive</code></td><td>ComingSoonPage</td><td>Drive Analyzer (upcoming)</td></tr>
+    <tr><td><code>/pcap</code></td><td>ComingSoonPage</td><td>PCAP Analyzer (upcoming)</td></tr>
+  </tbody>
+</table>
+
+<p>All routes are nested inside the <code>Layout</code> component, which provides the sidebar, animated background, and content area.</p>
+
+<!-- Section 20 -->
+<h1 id="s20">20. Layout, Sidebar &amp; Navigation</h1>
+
+<h3>Layout Component (29 lines)</h3>
+<p>The page shell renders 4 z-indexed layers: CyberBackground canvas (bottom), hex-pattern overlay, main content (sidebar + <code>&lt;Outlet /&gt;</code>), and scanline overlay (top).</p>
+
+<h3>Sidebar Component (793 lines)</h3>
+<p>The most feature-rich navigation component in the application:</p>
+
+<ul>
+  <li><strong>Collapsible</strong> — Toggles between 72px (collapsed) and 260px (expanded) with smooth Framer Motion animation</li>
+  <li><strong>Navigation Links</strong> — 7 color-coded links (Dashboard, Cryptography, Photo Analyzer, File Analyzer, Web Analyzer, Drive Analyzer, PCAP Analyzer) with active-state spring animation</li>
+  <li><strong>Action Buttons</strong> — About, Creators, System Check, Theme Picker, Output Directory</li>
+  <li><strong>Status Indicator</strong> — "SYSTEM ONLINE" badge at the bottom</li>
+</ul>
+
+<h3>Sidebar Modals (5 built-in dialogs)</h3>
+<table>
+  <thead><tr><th>Modal</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td><strong>About</strong></td><td>Tool description, version, module count, links</td></tr>
+    <tr><td><strong>License</strong></td><td>Full AGPL-3.0 license terms with permitted/prohibited use</td></tr>
+    <tr><td><strong>Creators</strong></td><td>Credits for Nurunim-Co / dhype7 / sa05e60</td></tr>
+    <tr><td><strong>System Check</strong></td><td>Calls <code>/api/system-check</code> and displays pass/fail grid for all system tools, Python packages, and system info</td></tr>
+    <tr><td><strong>Output Directory</strong></td><td>Get/set custom output path via <code>/api/settings/output-dir</code></td></tr>
+  </tbody>
+</table>
+
+<h3>Theme Picker</h3>
+<p>Displays 5 color theme options (blue, red, green, yellow, white). Selection is stored in <code>localStorage</code> and applied via the <code>data-theme</code> attribute on the document root, which triggers CSS custom property updates across the entire application.</p>
+
+<!-- Section 21 -->
+<h1 id="s21">21. Dashboard Page</h1>
+
+<p><code>Dashboard.tsx</code> (231 lines) — The landing page with animated elements:</p>
+
+<ul>
+  <li><strong>Hero Section</strong> — "SYSTEM ACTIVE" animated badge, large "FORENSICS MAIN HAND" title with neon text glow, version badge, and tool count indicators</li>
+  <li><strong>Module Cards</strong> — 4 clickable cards (Cryptography, Photo Analyzer, File Analyzer, Web Analyzer) with color-coded icons, descriptions, and feature tag pills. Each navigates to its respective page</li>
+  <li><strong>System Tools Status</strong> — Fetches <code>/api/tools</code> and displays all available/missing system tools as green/red badges in a grid</li>
+</ul>
+
+<p>All elements use staggered Framer Motion animations for a polished entry sequence.</p>
+
+<!-- Section 22 -->
+<h1 id="s22">22. Cryptography Page</h1>
+
+<p><code>CryptoPage.tsx</code> (895 lines) — The most feature-dense page with 6 tab panels:</p>
+
+<h3>Tab 1: Classical Ciphers</h3>
+<ul>
+  <li>Dropdown to select from 10 ciphers (Caesar, ROT13, Atbash, Vigenère, Affine, Playfair, Rail Fence, Substitution, Bacon, Scytale)</li>
+  <li>Per-cipher parameter inputs (shift amount, key, a/b values, number of rails, diameter)</li>
+  <li>Encrypt/Decrypt toggle</li>
+  <li>XOR cipher section (multi-byte and single-character modes)</li>
+  <li>Binary/Hex/ASCII conversion with 8 operation types</li>
+</ul>
+
+<h3>Tab 2: Advanced Encryption</h3>
+<ul>
+  <li>6 algorithms: AES-256, DES, Blowfish, RSA-2048, RC4, One-Time Pad</li>
+  <li>Key generation buttons with automatic field population</li>
+  <li>Key size selector for AES (128/192/256)</li>
+  <li>RSA PEM key pair management (separate public/private key textarea fields)</li>
+  <li>IV support for symmetric ciphers</li>
+</ul>
+
+<h3>Tab 3: Encoding</h3>
+<p>Base64, Base32, and Base16 encode/decode with mode toggle.</p>
+
+<h3>Tab 4: Morse &amp; Dots</h3>
+<ul>
+  <li>Text ↔ Morse code conversion</li>
+  <li>Audio generation with configurable frequency (Hz) and WPM speed, WAV file download</li>
+  <li>Audio file upload for Morse decoding (WAV/MP3 support)</li>
+  <li>Dots cipher (ASCII binary encoding)</li>
+</ul>
+
+<h3>Tab 5: Hash Tools</h3>
+<ul>
+  <li>Hash computation with 10 algorithm choices (MD5 through BLAKE2s)</li>
+  <li>Hash type identification — paste any hash to detect its type and hashcat mode</li>
+  <li>HMAC computation with key input</li>
+</ul>
+
+<h3>Tab 6: Brute Force</h3>
+<ul>
+  <li>Caesar brute-force (all 25 shifts)</li>
+  <li>XOR single-byte brute-force (all 256 keys, top 10 by printable ratio)</li>
+  <li>Rail Fence brute-force (configurable max rails)</li>
+  <li>Playfair dictionary attack (custom wordlist support)</li>
+  <li>Frequency analysis with character distribution</li>
+</ul>
+
+<!-- Section 23 -->
+<h1 id="s23">23. Photo Analyzer Page</h1>
+
+<p><code>PhotoAnalyzerPage.tsx</code> (623 lines) — Image forensics with 12 tab panels:</p>
+
+<table>
+  <thead><tr><th>Tab</th><th>Features</th></tr></thead>
+  <tbody>
+    <tr><td><strong>EXIF</strong></td><td>Basic extraction, deep scan (maker notes, thumbnails), suspicious field detection (edit tools, date tampering)</td></tr>
+    <tr><td><strong>Metadata</strong></td><td>Full exiftool metadata, verbose deep scan, suspicious field analysis with edit history</td></tr>
+    <tr><td><strong>Location</strong></td><td>GPS coordinate extraction, reverse geocoding, embedded Google Maps iframe preview, "Open in Maps" link</td></tr>
+    <tr><td><strong>Strings</strong></td><td>Configurable min-length extraction + regex grep search</td></tr>
+    <tr><td><strong>Steganography</strong></td><td>Steghide extract/embed (with passphrase), LSB extract/embed, auto-detection</td></tr>
+    <tr><td><strong>Binwalk</strong></td><td>Basic scan, deep/entropy scan, file type signatures, embedded file extraction</td></tr>
+    <tr><td><strong>Zsteg</strong></td><td>LSB/MSB analysis for PNG/BMP, specific channel scanning (dropdown + custom input), channel data extraction</td></tr>
+    <tr><td><strong>OCR</strong></td><td>Basic &amp; advanced (preprocessed) Tesseract OCR, 8 language options, CTF flag/pattern finder</td></tr>
+    <tr><td><strong>QR/Barcode</strong></td><td>QR code and barcode detection with content-type classification</td></tr>
+    <tr><td><strong>Hex Viewer</strong></td><td>Embedded HexViewerPanel with full hex editor capabilities</td></tr>
+    <tr><td><strong>File Carving</strong></td><td>Auto/foremost/binwalk/signature carving tools</td></tr>
+    <tr><td><strong>CTF Auto</strong></td><td>One-click analysis — runs EXIF + metadata + strings + binwalk + hex flags simultaneously</td></tr>
+  </tbody>
+</table>
+
+<!-- Section 24 -->
+<h1 id="s24">24. File Analyzer Page</h1>
+
+<p><code>FileAnalyzerPage.tsx</code> (465 lines) — General-purpose file analysis with 10 tab panels:</p>
+
+<table>
+  <thead><tr><th>Tab</th><th>Features</th></tr></thead>
+  <tbody>
+    <tr><td><strong>File Info</strong></td><td>File type, MIME, magic bytes, timestamps, permissions, auto-hash</td></tr>
+    <tr><td><strong>Entropy</strong></td><td>Overall + windowed entropy with configurable block size</td></tr>
+    <tr><td><strong>Strings</strong></td><td>Min-length filter, mode (ASCII/Unicode/both), unique filter, keyword search</td></tr>
+    <tr><td><strong>Hashes</strong></td><td>MD5, SHA-1, SHA-256, SHA-512, SHA3-256, BLAKE2b</td></tr>
+    <tr><td><strong>Extract Archive</strong></td><td>14+ formats, optional password input</td></tr>
+    <tr><td><strong>Compress</strong></td><td>9 formats with optional password (ZIP/7z/RAR)</td></tr>
+    <tr><td><strong>File Carving</strong></td><td>Foremost or magic bytes method selector</td></tr>
+    <tr><td><strong>Stego Analysis</strong></td><td>Combined 7-tool steganography suite — exiftool + binwalk + strings + zsteg + steghide + outguess + appended data</td></tr>
+    <tr><td><strong>File Breaker</strong></td><td>John the Ripper password cracking for ZIP/RAR/7z with wordlist path input</td></tr>
+    <tr><td><strong>Recursive Extract</strong></td><td>Nested archive extraction with configurable max depth (1–20)</td></tr>
+  </tbody>
+</table>
+
+<!-- Section 25 -->
+<h1 id="s25">25. Web Analyzer Page</h1>
+
+<p><code>WebAnalyzerPage.tsx</code> (396 lines) — Web reconnaissance and security testing with 8 tab panels:</p>
+
+<table>
+  <thead><tr><th>Tab</th><th>Input</th><th>Output</th></tr></thead>
+  <tbody>
+    <tr><td><strong>HTTP Headers</strong></td><td>Target URL</td><td>Full response headers, status code, final URL</td></tr>
+    <tr><td><strong>DNS Resolve</strong></td><td>Domain name</td><td>A, AAAA, CNAME, MX, TXT, NS records</td></tr>
+    <tr><td><strong>WHOIS</strong></td><td>Domain name</td><td>Registrar, creation/expiration dates, name servers, organization</td></tr>
+    <tr><td><strong>Port Scan</strong></td><td>Target + port range</td><td>Open ports with service identification and banners</td></tr>
+    <tr><td><strong>Security Headers</strong></td><td>Target URL</td><td>7-header audit with score and A+/A/B/C/F grade</td></tr>
+    <tr><td><strong>XSS Detect</strong></td><td>URL + parameter name</td><td>8-payload XSS test with reflection detection</td></tr>
+    <tr><td><strong>Login Discovery</strong></td><td>Base URL</td><td>13 common login path probe results</td></tr>
+    <tr><td><strong>Brute Force</strong></td><td>Login URL, fields, wordlist</td><td>Credential testing with session management</td></tr>
+  </tbody>
+</table>
+
+<p>The page also includes a promotional banner for <strong>WebRocker</strong>, an advanced web reconnaissance platform by Nurunim-Co.</p>
+
+<!-- Section 26 -->
+<h1 id="s26">26. Reusable Components</h1>
+
+<h3>ResultsPanel (222 lines)</h3>
+<p>Terminal-style output panel that displays JSON or string data. Features include copy-to-clipboard button, loading spinner, error display, and auto-scroll to bottom on new data. This file also exports 4 additional reusable UI components:</p>
+<ul>
+  <li><code>SectionCard</code> — Card wrapper with icon + title header</li>
+  <li><code>PageHeader</code> — Page title with icon, accent color, subtitle, and gradient divider</li>
+  <li><code>CyberTabs</code> — Horizontal tab bar with active state styling</li>
+  <li><code>LoadingOverlay</code> — Backdrop blur loading screen with spinner and message</li>
+</ul>
+
+<h3>FileUpload (106 lines)</h3>
+<p>Drag-and-drop file upload component using <code>react-dropzone</code>. Shows animated drop zone, displays selected filename with size badge, and supports configurable file type filters and max size (default 100 MB).</p>
+
+<h3>HexViewerPanel (1,183 lines)</h3>
+<p>The largest frontend component — a full forensic hex editor with 12 side panels, inline editing, range selection, file patching, and download support. See Section 17 for the full backend engine description.</p>
+
+<h3>Frontend Hex Editor Features</h3>
+<table>
+  <thead><tr><th>Panel</th><th>Description</th></tr></thead>
+  <tbody>
+    <tr><td>Inspector</td><td>Byte-level data type viewer (integers, floats, chars, binary)</td></tr>
+    <tr><td>Search</td><td>Hex/ASCII/regex search with jump-to-result</td></tr>
+    <tr><td>Header Fix</td><td>Auto-detect and repair corrupted file headers</td></tr>
+    <tr><td>Structure</td><td>Color-coded file format regions overlay</td></tr>
+    <tr><td>Entropy</td><td>Bar chart entropy per block</td></tr>
+    <tr><td>Histogram</td><td>Byte frequency distribution (256 buckets)</td></tr>
+    <tr><td>Strings</td><td>Extracted strings list with offsets</td></tr>
+    <tr><td>Embedded</td><td>Embedded file signature locations</td></tr>
+    <tr><td>Hashes</td><td>MD5, SHA-1, SHA-256 of file or selection</td></tr>
+    <tr><td>XOR</td><td>Single-byte XOR brute-force results</td></tr>
+    <tr><td>Export</td><td>Hex, Base64, C array, Python repr, raw binary</td></tr>
+    <tr><td>CTF Flags</td><td>Pattern-matched CTF flags from file</td></tr>
+  </tbody>
+</table>
+
+<!-- Section 27 -->
+<h1 id="s27">27. CyberBackground Canvas Engine</h1>
+
+<p><code>CyberBackground.tsx</code> (250 lines) renders the animated canvas background visible across all pages:</p>
+
+<h3>Visual Layers</h3>
+<ol>
+  <li><strong>Grid Lines</strong> — Drawn in theme primary color at low opacity</li>
+  <li><strong>Matrix Rain</strong> — 30 columns of falling Japanese/binary characters with random mutation, character-by-character fade</li>
+  <li><strong>Floating Particles</strong> — 40 particles with pulsing opacity, mouse-repulsion physics (within 150px radius), and inter-particle connection lines</li>
+  <li><strong>Scanning Line</strong> — Horizontal sweep effect across the canvas</li>
+</ol>
+
+<h3>Theme Reactivity</h3>
+<p>The canvas reads theme colors from CSS custom properties and uses a <code>MutationObserver</code> on the <code>data-theme</code> attribute to update colors in real-time when the user switches themes.</p>
+
+
+<!-- ════════════════════════════════════════════════════════════
+     PART V — OPERATIONS & DEPLOYMENT
+     ════════════════════════════════════════════════════════════ -->
+<div class="part-divider">
+  <div class="part-num">Part V</div>
+  <div class="part-title">Operations &amp; Deployment</div>
+  <div class="part-desc">Installation, usage, dependencies, security, and licensing.</div>
+</div>
+
+<!-- Section 28 -->
+<h1 id="s28">28. Installation Guide — install.sh</h1>
+
+<p><code>install.sh</code> (336 lines) is a comprehensive one-command installer that handles everything from system packages to the React build.</p>
+
+<h3>Installation Flow</h3>
+
+<div class="flow-diagram">
+  <div class="flow-box flow-blue">Detect<br>Root/sudo</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box flow-cyan">Detect Package<br>Manager</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box flow-green">Install System<br>Dependencies</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box flow-purple">Setup Python<br>Backend</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box flow-yellow">Build React<br>Frontend</div>
+  <span class="flow-arrow">→</span>
+  <div class="flow-box flow-dark">Create fmh<br>Command</div>
+</div>
+
+<h3>Step-by-Step Breakdown</h3>
+
+<h4>1. Root Detection</h4>
+<p>Checks if running as root; if not, prepends <code>sudo</code> to system-level commands.</p>
+
+<h4>2. Package Manager Detection</h4>
+<p>Auto-detects: <code>apt-get</code> (Debian/Ubuntu/Kali), <code>dnf</code> (Fedora), <code>pacman</code> (Arch), or <code>brew</code> (macOS).</p>
+
+<h4>3. System Dependencies</h4>
+<ul>
+  <li><strong>Python 3</strong> — With pip and venv</li>
+  <li><strong>Node.js</strong> — Via nodesource (Debian) or package manager</li>
+  <li><strong>Forensic tools</strong> — exiftool, steghide, binwalk, foremost, strings (binutils), tesseract</li>
+  <li><strong>Optional</strong> — zsteg (Ruby gem), hashcat</li>
+</ul>
+
+<h4>4. Backend Setup</h4>
+<pre><code><span class="cmd-prefix">$</span> python3 -m venv backend/venv
+<span class="cmd-prefix">$</span> source backend/venv/bin/activate
+<span class="cmd-prefix">$</span> pip install --upgrade pip setuptools wheel
+<span class="cmd-prefix">$</span> pip install -r backend/requirements.txt</code></pre>
+
+<h4>5. Frontend Build</h4>
+<pre><code><span class="cmd-prefix">$</span> cd frontend
+<span class="cmd-prefix">$</span> npm install
+<span class="cmd-prefix">$</span> npm run build    <span class="comment"># tsc && vite build → dist/</span></code></pre>
+
+<h4>6. Launcher &amp; Command</h4>
+<ul>
+  <li>Generates <code>launch.sh</code> with proper path resolution, cleanup traps, and port conflict detection</li>
+  <li>Creates <code>serve_frontend.py</code> for Flask static file serving</li>
+  <li>Symlinks <code>/usr/local/bin/fmh → launch.sh</code> for system-wide access</li>
+</ul>
+
+<!-- Section 29 -->
+<h1 id="s29">29. Launcher — launch.sh &amp; fmh Command</h1>
+
+<p><code>launch.sh</code> (73 lines, auto-generated by the installer) handles the production startup sequence:</p>
+
+<ol>
+  <li><strong>Port check</strong> — Verifies port 5000 is free; errors out with kill instructions if occupied</li>
+  <li><strong>Backend start</strong> — Activates the Python venv and starts gunicorn (if available) or falls back to <code>python3 app.py</code></li>
+  <li><strong>Gunicorn config</strong> — 2 workers, bound to 127.0.0.1:5000, 120s timeout, error-level logging</li>
+  <li><strong>Frontend serving</strong> — Sets <code>FMH_FRONTEND_DIR</code> env var pointing to <code>frontend/dist/</code></li>
+  <li><strong>Browser launch</strong> — Opens <code>http://localhost:5000</code> via <code>xdg-open</code> (Linux) or <code>open</code> (macOS)</li>
+  <li><strong>Cleanup trap</strong> — <code>SIGINT</code>/<code>SIGTERM</code> handler kills the backend process and deactivates the venv</li>
+</ol>
+
+<pre><code><span class="comment"># Launch from anywhere (after install):</span>
+<span class="cmd-prefix">$</span> fmh
+
+<span class="comment"># Or from the project directory:</span>
+<span class="cmd-prefix">$</span> ./launch.sh
+
+<span class="comment"># Access at:</span>
+<span class="highlight">http://localhost:5000</span>
+
+<span class="comment"># Stop with:</span>
+<span class="cmd-prefix">$</span> Ctrl+C</code></pre>
+
+<!-- Section 30 -->
+<h1 id="s30">30. System Dependencies</h1>
+
+<h3>Python Packages (22 dependencies)</h3>
+<table>
+  <thead><tr><th>Package</th><th>Version</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>flask</td><td>≥ 3.0.0</td><td>Web framework</td></tr>
+    <tr><td>flask-cors</td><td>≥ 4.0.0</td><td>Cross-origin resource sharing</td></tr>
+    <tr><td>gunicorn</td><td>≥ 21.2.0</td><td>Production WSGI server</td></tr>
+    <tr><td>cryptography</td><td>≥ 41.0.0</td><td>AES, RSA, Blowfish</td></tr>
+    <tr><td>pycryptodome</td><td>≥ 3.19.0</td><td>DES encryption</td></tr>
+    <tr><td>Pillow</td><td>≥ 10.0.0</td><td>Image processing</td></tr>
+    <tr><td>opencv-python</td><td>≥ 4.8.0</td><td>Image preprocessing</td></tr>
+    <tr><td>numpy</td><td>≥ 1.24.0</td><td>Audio generation, image processing</td></tr>
+    <tr><td>pytesseract</td><td>≥ 0.3.10</td><td>Tesseract OCR Python binding</td></tr>
+    <tr><td>pyzbar</td><td>≥ 0.1.9</td><td>QR/barcode decoding</td></tr>
+    <tr><td>stegano</td><td>≥ 0.9.9</td><td>LSB steganography</td></tr>
+    <tr><td>exifread</td><td>latest</td><td>EXIF extraction</td></tr>
+    <tr><td>geopy</td><td>≥ 2.3.0</td><td>Reverse geocoding</td></tr>
+    <tr><td>requests</td><td>≥ 2.31.0</td><td>HTTP client</td></tr>
+    <tr><td>python-magic</td><td>latest</td><td>MIME type detection</td></tr>
+    <tr><td>rarfile</td><td>latest</td><td>RAR archive support</td></tr>
+    <tr><td>py7zr</td><td>latest</td><td>7-Zip archive support</td></tr>
+    <tr><td>zstandard</td><td>latest</td><td>Zstandard compression</td></tr>
+    <tr><td>lz4</td><td>latest</td><td>LZ4 compression</td></tr>
+    <tr><td>python-whois</td><td>latest</td><td>WHOIS lookups</td></tr>
+    <tr><td>beautifulsoup4</td><td>latest</td><td>HTML parsing</td></tr>
+    <tr><td>dnspython</td><td>latest</td><td>DNS resolution</td></tr>
+  </tbody>
+</table>
+
+<h3>System Tools (8 + 2 optional)</h3>
+<table>
+  <thead><tr><th>Tool</th><th>Package Name</th><th>Used By</th></tr></thead>
+  <tbody>
+    <tr><td>exiftool</td><td>libimage-exiftool-perl</td><td>Metadata extraction</td></tr>
+    <tr><td>steghide</td><td>steghide</td><td>Steganography operations</td></tr>
+    <tr><td>binwalk</td><td>binwalk</td><td>Embedded data analysis</td></tr>
+    <tr><td>foremost</td><td>foremost</td><td>File carving</td></tr>
+    <tr><td>strings</td><td>binutils</td><td>String extraction</td></tr>
+    <tr><td>tesseract</td><td>tesseract-ocr</td><td>OCR text extraction</td></tr>
+    <tr><td>zsteg</td><td>gem install zsteg</td><td>PNG/BMP steganography</td></tr>
+    <tr><td>hashcat</td><td>hashcat</td><td>Hash cracking (optional)</td></tr>
+    <tr><td>john</td><td>john</td><td>Archive password cracking (optional)</td></tr>
+  </tbody>
+</table>
+
+<h3>Frontend Dependencies (8 production + 8 development)</h3>
+<table>
+  <thead><tr><th>Package</th><th>Purpose</th></tr></thead>
+  <tbody>
+    <tr><td>react / react-dom</td><td>UI framework (v18)</td></tr>
+    <tr><td>react-router-dom</td><td>Client-side routing (v6)</td></tr>
+    <tr><td>react-icons</td><td>Icon library</td></tr>
+    <tr><td>axios</td><td>HTTP client</td></tr>
+    <tr><td>react-dropzone</td><td>File drag-and-drop</td></tr>
+    <tr><td>react-hot-toast</td><td>Toast notifications</td></tr>
+    <tr><td>framer-motion</td><td>Animation library</td></tr>
+    <tr><td>typescript</td><td>Type system</td></tr>
+    <tr><td>vite</td><td>Build tool &amp; dev server</td></tr>
+    <tr><td>tailwindcss</td><td>Utility-first CSS</td></tr>
+  </tbody>
+</table>
+
+<!-- Section 31 -->
+<h1 id="s31">31. Usage Workflow &amp; Examples</h1>
+
+<h3>Example 1: CTF Image Challenge</h3>
+<div class="info-box blue">
+  <div class="info-box-title">Scenario: Solving a CTF steganography challenge</div>
+  <ol>
+    <li>Navigate to <strong>Photo Analyzer</strong></li>
+    <li>Upload the challenge image via drag-and-drop</li>
+    <li>Click <strong>CTF Auto</strong> tab → "Run All" button</li>
+    <li>FMH automatically runs: EXIF extraction, metadata analysis, string search, binwalk scan, and hex flag search</li>
+    <li>Review results for flag patterns (flag{...}, CTF{...}, HTB{...})</li>
+    <li>If no flag found, try: Steganography tab (steghide with common passwords), Zsteg tab (LSB/MSB analysis), Hex Viewer (entropy analysis + XOR brute-force)</li>
+  </ol>
+</div>
+
+<h3>Example 2: Encrypted Archive Password Cracking</h3>
+<div class="info-box green">
+  <div class="info-box-title">Scenario: Cracking a password-protected ZIP file</div>
+  <ol>
+    <li>Navigate to <strong>File Analyzer</strong></li>
+    <li>Upload the encrypted ZIP file</li>
+    <li>Go to <strong>File Breaker</strong> tab</li>
+    <li>Enter the path to your wordlist (e.g., <code>/usr/share/wordlists/rockyou.txt</code>)</li>
+    <li>Click "Crack" — FMH runs zip2john + john with the wordlist</li>
+    <li>If cracked, go to <strong>Extract Archive</strong> tab and enter the found password to extract</li>
+  </ol>
+</div>
+
+<h3>Example 3: Web Security Audit</h3>
+<div class="info-box purple">
+  <div class="info-box-title">Scenario: Quick security check on a web target</div>
+  <ol>
+    <li>Navigate to <strong>Web Analyzer</strong></li>
+    <li><strong>Security Headers</strong> tab — Enter URL → get A–F grade</li>
+    <li><strong>Port Scan</strong> tab — Scan for open ports and services</li>
+    <li><strong>DNS Resolve</strong> tab — Check DNS records</li>
+    <li><strong>WHOIS</strong> tab — Get domain registration info</li>
+    <li><strong>Login Discovery</strong> tab — Find admin panels</li>
+  </ol>
+</div>
+
+<h3>Example 4: File Format Investigation with Hex Viewer</h3>
+<div class="info-box yellow">
+  <div class="info-box-title">Scenario: Investigating a corrupted or suspicious file</div>
+  <ol>
+    <li>Navigate to <strong>Photo Analyzer</strong> → <strong>Hex Viewer</strong> tab</li>
+    <li>Upload the suspicious file</li>
+    <li>Use <strong>Structure</strong> panel to view file format regions</li>
+    <li>Check <strong>Entropy</strong> panel for encryption/compression indicators</li>
+    <li>Use <strong>Embedded</strong> panel to find hidden files inside</li>
+    <li>If header is corrupted, use <strong>Header Fix</strong> to auto-repair</li>
+    <li>Search for CTF flags in the <strong>CTF Flags</strong> panel</li>
+    <li>Try <strong>XOR</strong> brute-force on suspicious regions</li>
+  </ol>
+</div>
+
+<!-- Section 32 -->
+<h1 id="s32">32. Security Considerations</h1>
+
+<div class="info-box red">
+  <div class="info-box-title">Important Security Notes</div>
+  <ul>
+    <li><strong>Local Only</strong> — The server binds to <code>127.0.0.1</code> only. It is NOT accessible from other machines on the network by default.</li>
+    <li><strong>No Authentication</strong> — There is no login system. Anyone with local access to port 5000 can use all features.</li>
+    <li><strong>File Upload Risk</strong> — Files are saved to <code>backend/uploads/</code>. The 500 MB limit helps prevent disk exhaustion.</li>
+    <li><strong>Subprocess Execution</strong> — Many tools are invoked via <code>subprocess.run()</code> with user-uploaded files. Exercise caution with untrusted binaries.</li>
+    <li><strong>Web Testing Tools</strong> — XSS detection, port scanning, login brute-force, and login discovery should ONLY be used against systems you own or have explicit permission to test.</li>
+    <li><strong>Password Cracking</strong> — John the Ripper integration is for authorized forensic analysis only.</li>
+  </ul>
+</div>
+
+<h3>Recommended Precautions</h3>
+<ul>
+  <li>Run FMH-Toolkit on an isolated forensics workstation or VM</li>
+  <li>Do not expose port 5000 to the public internet</li>
+  <li>Regularly clear <code>backend/uploads/</code> and <code>backend/outputs/</code> of sensitive data</li>
+  <li>Use a dedicated output directory for forensic evidence preservation</li>
+  <li>Keep system tools and Python packages updated</li>
+</ul>
+
+<!-- Section 33 -->
+<h1 id="s33">33. License &amp; Legal</h1>
+
+<p>ForensicsMainHand 2.0 is licensed under the <strong>GNU Affero General Public License v3.0 (AGPL-3.0)</strong> with an additional commercial restriction clause.</p>
+
+<h3>Permitted Uses</h3>
+<table>
+  <thead><tr><th></th><th>Activity</th><th>Allowed?</th></tr></thead>
+  <tbody>
+    <tr><td>✅</td><td>Personal, educational, and research use</td><td>Yes</td></tr>
+    <tr><td>✅</td><td>Fork and contribute back (open source)</td><td>Yes</td></tr>
+    <tr><td>✅</td><td>Study and learn from the source code</td><td>Yes</td></tr>
+    <tr><td>✅</td><td>Distribute with proper attribution</td><td>Yes</td></tr>
+    <tr><td>❌</td><td>Sell or offer as a paid product/service</td><td>No</td></tr>
+    <tr><td>❌</td><td>Rebrand and claim as your own</td><td>No</td></tr>
+    <tr><td>❌</td><td>Close-source a fork (copyleft requirement)</td><td>No</td></tr>
+  </tbody>
+</table>
+
+<h3>Attribution Requirements</h3>
+<p>Any use, redistribution, or derivative work must clearly credit:</p>
+<ul>
+  <li><strong>Original Project:</strong> ForensicsMainHand</li>
+  <li><strong>Authors:</strong> Nurunim-Co (dhype7 / sa05e60)</li>
+  <li><strong>Repository:</strong> <a href="https://github.com/Dhype7/FMH-Toolkit">github.com/Dhype7/FMH-Toolkit</a></li>
+</ul>
+
+<!-- Section 34 -->
+<h1 id="s34">34. Credits</h1>
+
+<table>
+  <thead><tr><th>Role</th><th>Name</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Organization</strong></td><td>Nurunim-Co</td></tr>
+    <tr><td><strong>Lead Developer</strong></td><td>dhype7 — Security researcher, CTF player, tool builder</td></tr>
+    <tr><td><strong>Contributor</strong></td><td>sa05e60 — WebRocker developer</td></tr>
+  </tbody>
+</table>
+
+<h3>Related Projects</h3>
+<ul>
+  <li><strong><a href="https://webrocker.onrender.com/">WebRocker</a></strong> — Advanced web analysis platform by Nurunim-Co, developed by sa05e60</li>
+</ul>
+
+<div style="margin-top: 60px; text-align: center; padding: 30px; background: #f8fafc; border-radius: 12px; border: 1px solid #e2e8f0;">
+  <div style="font-size: 22pt; font-weight: 800; color: #0f172a;">ForensicsMainHand 2.0</div>
+  <div style="font-size: 10pt; color: #64748b; margin-top: 8px;">All-in-One Cyber Forensics &amp; Security Toolkit</div>
+  <div style="font-size: 9pt; color: #94a3b8; margin-top: 12px;">
+    Created by Nurunim-Co &middot; Licensed under AGPL-3.0<br>
+    github.com/Dhype7/FMH-Toolkit
+  </div>
+</div>
+
+</body>
+</html>

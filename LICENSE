@@ -1,24 +1,58 @@
-MIT License
+GNU AFFERO GENERAL PUBLIC LICENSE
+Version 3, 19 November 2007
 
-Copyright (c) 2025 Nurunim-Co
+Copyright (C) 2025 Nurunim-Co / Dhype7
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+This program is free software: you can redistribute it and/or modify
+it under the terms of the GNU Affero General Public License as published
+by the Free Software Foundation, either version 3 of the License, or
+(at your option) any later version.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+This program is distributed in the hope that it will be useful,
+but WITHOUT ANY WARRANTY; without even the implied warranty of
+MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+GNU Affero General Public License for more details.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+You should have received a copy of the GNU Affero General Public License
+along with this program. If not, see <https://www.gnu.org/licenses/>.
+
+--------------------------------------------------------------------------------
+
+ADDITIONAL TERMS — NETWORK USE PROVISION (AGPL §13):
+
+If you modify this program and run it as a service accessible over a network,
+you must make the complete corresponding source code available to users of
+that service under the terms of this license.
+
+--------------------------------------------------------------------------------
+
+DISCLAIMER:
+
+This tool is provided for educational and authorized security testing purposes only.
+Users must obtain explicit written permission before scanning any network, system, or
+device they do not own or have explicit authorization to test.
+
+Unauthorized network scanning, port scanning, or vulnerability assessment may be
+illegal under computer fraud and abuse laws in your jurisdiction, including but not
+limited to the Computer Fraud and Abuse Act (CFAA) in the United States and similar
+laws in other countries.
+
+The creator, Dhype7 (Abdullah Ibrahem), assumes NO responsibility or liability for:
+- Misuse of this software
+- Unauthorized scanning activities
+- Legal consequences resulting from improper use
+- Damage to systems or networks
+- Privacy violations
+- Any other consequences resulting from the use of this software
+
+By using this software, you agree to:
+- Obtain proper authorization before scanning
+- Comply with all applicable laws and regulations
+- Use the software ethically and responsibly
+- Accept full responsibility for your actions
+
+USE AT YOUR OWN RISK. ALWAYS SCAN RESPONSIBLY AND LEGALLY.
+
 
 ---
 

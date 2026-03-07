@@ -158,7 +158,8 @@ show_about() {
     echo -e "${YELLOW}${BOLD}═══ About Hymapper ═══${NC}\n"
     
     echo -e "${CYAN}${BOLD}Hymapper v1.3${NC}"
-    echo -e "${WHITE}Creator: ${GREEN}Dhype7${NC}\n"
+    echo -e "${WHITE}Company: ${GREEN}Nurunim-Co${NC}\n"
+    echo -e "${WHITE}lead developer: ${GREEN}Dhype7${NC}\n"
     
     echo -e "${WHITE}Description:${NC}"
     echo "Hymapper is a beginner-friendly command-line tool designed to make"

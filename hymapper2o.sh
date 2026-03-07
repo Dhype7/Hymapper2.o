@@ -2,7 +2,7 @@
 
 ################################################################################
 # Hymapper 2.0 - The Ultimate Network Security Toolkit
-# Creator: Dhype7
+# Creator: Nurunim-Co | lead developer: Dhype7
 # Description: Hymapper + ExploitFinder combined into one powerful tool
 #              All-in-one: Nmap scanning, exploit discovery, CVE lookup,
 #              Metasploit integration, Vulners API, PDF reports
@@ -61,12 +61,14 @@ show_banner() {
     echo "                           ╚══════╝╚═╝ ╚═════╝ "
     echo -e "${CYAN}═══════════════════════════════════════════════════════════════════════════${NC}"
     echo -e "${YELLOW}       The Ultimate Network Security Toolkit${NC}"
-    echo -e "${GREEN}       Nmap + ExploitFinder | Creator: Dhype7${NC}"
+    echo -e "${GREEN} Nmap + ExploitFinder | Creator: Nurunim-Co | lead developer: Dhype7${NC}"
     echo -e "${CYAN}═══════════════════════════════════════════════════════════════════════════${NC}"
     
-    # Show export status
+    # Show export status + output dir
     if [ "$CSV_MODE" = "ON" ]; then
-        echo -e "${WHITE}Auto-Export: ${NC}${GREEN}CSV: ${BOLD}ON${NC} ${WHITE}→ $OUTPUT_DIR/${NC}"
+        echo -e "${WHITE}Auto-Export: ${NC}${GREEN}CSV: ${BOLD}ON${NC}  ${WHITE}|  Save Dir: ${CYAN}$OUTPUT_DIR${NC}"
+    else
+        echo -e "${WHITE}Save Dir:  ${CYAN}$OUTPUT_DIR${NC}"
     fi
     echo ""
 }
@@ -83,27 +85,28 @@ show_menu() {
     echo -e "${GREEN}[6]${NC}  NSE Scripts Guide (Learn & use Nmap scripts)"
     echo ""
     echo -e "${RED}${BOLD}── EXPLOIT FINDER ──${NC}"
-    echo -e "${RED}[10]${NC} Search Exploits (ExploitDB)"
-    echo -e "${RED}[11]${NC} CVE Database Lookup"
-    echo -e "${RED}[12]${NC} Parse Nmap XML & Find Exploits"
-    echo -e "${RED}[13]${NC} Vulners Database Search"
-    echo -e "${RED}[14]${NC} Generate PDF Vulnerability Report"
-    echo -e "${RED}[15]${NC} Metasploit Module Finder"
-    echo -e "${RED}[16]${NC} Advanced Exploit Filter (Presets)"
-    echo -e "${RED}[17]${NC} API Key Management"
-    echo -e "${RED}[18]${NC} System & Dependency Check"
+    echo -e "${RED}[7]${NC}  Search Exploits (ExploitDB)"
+    echo -e "${RED}[8]${NC}  CVE Database Lookup"
+    echo -e "${RED}[9]${NC}  Parse Nmap XML & Find Exploits"
+    echo -e "${RED}[10]${NC} Vulners Database Search"
+    echo -e "${RED}[11]${NC} Generate PDF Vulnerability Report"
+    echo -e "${RED}[12]${NC} Metasploit Module Finder"
+    echo -e "${RED}[13]${NC} Advanced Exploit Filter (Presets)"
+    echo -e "${RED}[14]${NC} API Key Management"
+    echo -e "${RED}[15]${NC} System & Dependency Check"
     echo ""
     echo -e "${CYAN}${BOLD}── SETTINGS ──${NC}"
-    echo -e "${CYAN}[7]${NC}  Change Target"
-    
+    echo -e "${CYAN}[16]${NC} Change Target"
     # CSV Toggle option
     if [ "$CSV_MODE" = "OFF" ]; then
-        echo -e "${MAGENTA}[8]${NC}  Enable CSV Export ${WHITE}(Auto-save scan results as CSV)${NC}"
+        echo -e "${MAGENTA}[17]${NC} Enable CSV Export  ${WHITE}(Auto-save scan results as CSV)${NC}"
     else
-        echo -e "${MAGENTA}[8]${NC}  Disable CSV Export ${GREEN}(Currently ON)${NC}"
+        echo -e "${MAGENTA}[17]${NC} Disable CSV Export ${GREEN}(Currently ON)${NC}"
     fi
-    echo -e "${MAGENTA}[9]${NC}  View CSV Files  ${WHITE}(Manage saved scans)${NC}"
-    
+    echo -e "${MAGENTA}[18]${NC} View CSV Files       ${WHITE}(Manage saved scans)${NC}"
+    echo -e "${CYAN}[19]${NC} Change Output Directory ${WHITE}(Scans, reports, exports)${NC}"
+    echo -e "       ${WHITE}Current: ${CYAN}$OUTPUT_DIR${NC}"
+    echo ""
     echo -e "${RED}[0]${NC}  Exit"
     echo ""
 }
@@ -649,6 +652,69 @@ view_csv_files() {
                 ;;
         esac
     fi
+}
+
+################################################################################
+# Change Output Directory
+################################################################################
+
+change_output_dir() {
+    show_banner
+    echo -e "${CYAN}${BOLD}\u2550\u2550\u2550 Output Directory \u2550\u2550\u2550${NC}\n"
+    echo -e "${WHITE}All scans, CSV exports, PDF/HTML/JSON reports, and XML files${NC}"
+    echo -e "${WHITE}are saved to a single output directory.${NC}\n"
+    echo -e "${WHITE}Current output directory:${NC}"
+    echo -e "  ${CYAN}$OUTPUT_DIR${NC}\n"
+
+    echo -e "${GREEN}[1]${NC} Enter a custom path"
+    echo -e "${GREEN}[2]${NC} Use default  ${WHITE}($HOME/hymapper2o_scans)${NC}"
+    echo -e "${GREEN}[3]${NC} Use Desktop  ${WHITE}($HOME/Desktop/hymapper2o_scans)${NC}"
+    echo -e "${GREEN}[4]${NC} Use current directory  ${WHITE}($(pwd)/hymapper2o_scans)${NC}"
+    echo -e "${RED}[0]${NC} Cancel"
+    echo ""
+    read -p "Select option: " dir_opt
+
+    local new_dir=""
+    case $dir_opt in
+        1)
+            echo -e "\n${CYAN}Enter the full path for the output directory:${NC}"
+            read -p "> " new_dir
+            if [ -z "$new_dir" ]; then
+                echo -e "${RED}No path entered. Keeping current directory.${NC}"
+                sleep 1
+                return
+            fi
+            ;;
+        2) new_dir="$HOME/hymapper2o_scans" ;;
+        3) new_dir="$HOME/Desktop/hymapper2o_scans" ;;
+        4) new_dir="$(pwd)/hymapper2o_scans" ;;
+        0) return ;;
+        *)
+            echo -e "${RED}Invalid option.${NC}"
+            sleep 1
+            return
+            ;;
+    esac
+
+    # Expand ~ if user typed it manually
+    new_dir="${new_dir/#\~/$HOME}"
+
+    # Try to create the directory
+    if mkdir -p "$new_dir" 2>/dev/null; then
+        OUTPUT_DIR="$new_dir"
+        # If CSV is active, move the active CSV file to the new location
+        if [ "$CSV_MODE" = "ON" ] && [ -f "$CSV_FILE" ]; then
+            local new_csv="$OUTPUT_DIR/$(basename "$CSV_FILE")"
+            mv "$CSV_FILE" "$new_csv" 2>/dev/null && CSV_FILE="$new_csv"
+        fi
+        echo -e "\n${GREEN}\u2713 Output directory updated:${NC}"
+        echo -e "  ${CYAN}$OUTPUT_DIR${NC}"
+        echo -e "\n${WHITE}All future saves (scans, reports, exports) will go here.${NC}"
+    else
+        echo -e "\n${RED}\u2717 Could not create directory: $new_dir${NC}"
+        echo -e "${YELLOW}Check permissions and try again. Keeping current directory.${NC}"
+    fi
+    sleep 2
 }
 
 ################################################################################
@@ -1615,26 +1681,27 @@ main() {
             4) show_all_flag_descriptions ;;
             5) show_about ;;
             6) show_nse_scripts_guide ;;
-            
-            # Settings
-            7) get_target_input ;;
-            8) toggle_csv_mode ;;
-            9) view_csv_files ;;
-            
+
             # ExploitFinder
-            10) ef_search_exploits ;;
-            11) ef_cve_search ;;
-            12) ef_nmap_xml ;;
-            13) ef_vulners_search ;;
-            14) ef_generate_pdf ;;
-            15) ef_metasploit_finder ;;
-            16) ef_advanced_filter ;;
-            17) ef_api_management ;;
-            18) ef_system_check ;;
+            7)  ef_search_exploits ;;
+            8)  ef_cve_search ;;
+            9)  ef_nmap_xml ;;
+            10) ef_vulners_search ;;
+            11) ef_generate_pdf ;;
+            12) ef_metasploit_finder ;;
+            13) ef_advanced_filter ;;
+            14) ef_api_management ;;
+            15) ef_system_check ;;
+
+            # Settings
+            16) get_target_input ;;
+            17) toggle_csv_mode ;;
+            18) view_csv_files ;;
+            19) change_output_dir ;;
             
             0) 
                 echo -e "\n${GREEN}Thank you for using Hymapper 2.0!${NC}"
-                echo -e "${CYAN}Created by Dhype7${NC}\n"
+                echo -e "${CYAN}Creator: Nurunim-Co | lead developer: Dhype7${NC}\n"
                 if [ "$CSV_MODE" = "ON" ] && [ -f "$CSV_FILE" ]; then
                     echo -e "${GREEN}CSV file saved: $CSV_FILE${NC}"
                 fi
